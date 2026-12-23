@@ -1,92 +1,238 @@
 # PackGuard AI
 
-**Submission build:** start with [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md). Includes reviewer corrections, evidence exports, refreshed dashboard and reproducible sample evaluation.
+**Check it before you print it.**
 
-Pre-print food packaging verification. Pipeline:
+PackGuard AI is a pre-print food-packaging artwork review tool. It reads information from packaging artwork, structures key label fields, runs configurable checks, and produces an evidence-backed review with **PASS**, **FLAG**, or **REVIEW** findings.
 
-`pdf_input` -> `preprocess` -> `ocr_engine` (RapidOCR by default, PaddleOCR optional) -> `structurer` -> `rule_engine` (rules.yaml)
--> `explainer` (templates, optional validated LLM) -> `report` (PDF) -> `app` (web dashboard)
+> **Important:** PackGuard AI performs automated checks only. It does not provide legal or regulatory approval. A qualified person must review the final artwork and all findings.
 
-## Setup
-    python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-    pip install -r requirements.txt
+<p align="center">
+  <img src="docs/images/packguard-dashboard.webp" alt="PackGuard AI packaging inspection dashboard" width="100%">
+</p>
 
-## Run the dashboard
-    uvicorn app.main:app --reload          # open http://127.0.0.1:8000
+## What it does
 
-Upload front/back images or a PDF. PDFs with a real text layer are read exactly (no OCR needed).
-Images and image-only PDFs need an OCR engine: `pip install rapidocr-onnxruntime` (default; models are bundled, no download). PaddleOCR (`pip install paddlepaddle paddleocr`) is an optional alternative, much slower on CPU.
-Optional: `PACKGUARD_LLM=1` + `ANTHROPIC_API_KEY` (+ `pip install anthropic`) for LLM-worded explanations
-(validated; falls back to templates).
+1. Upload food-packaging artwork as images or a PDF.
+2. Extract printed text using a PDF text layer when available, or OCR when needed.
+3. Structure extracted content into label fields, declarations, claims, and nutrition information.
+4. Run configurable checks and show the evidence behind each finding.
+5. Review or correct extracted fields, re-run the checks, and export a PDF report.
 
-## Small print and stamped values
+## Key capabilities
 
-To use Gemini OCR for raster artwork, set `GEMINI_API_KEY` in the server environment before starting FastAPI.
-In PowerShell, enter the key at a masked prompt and launch from the same terminal.
+- **Multiple input formats:** JPG, JPEG, PNG, BMP, WEBP, TIFF and PDF.
+- **PDF text extraction:** selectable text in PDFs can be read directly without OCR.
+- **OCR pipeline:** RapidOCR is the default local OCR engine; optional OCR integrations are available.
+- **Adaptive OCR:** additional OCR passes can be used when document coverage is low.
+- **Structured label data:** extracts fields such as product name, dates, batch details, declarations, claims and nutrition values.
+- **Rule-based verification:** checks are configured in `packguard/rules.yaml`.
+- **Transparent outcomes:** findings are classified as `PASS`, `FLAG` or `REVIEW`.
+- **Evidence and explanations:** findings include supporting evidence and reviewer guidance.
+- **Manual review workflow:** reviewers can correct editable fields and record a reason before rechecking.
+- **PDF export:** generate a report that can be shared for further review.
+- **Optional AI services:** Gemini OCR and Anthropic-based wording are optional integrations; the standard workflow can use local OCR and deterministic explanations.
+
+## Dashboard workflow
+
+| Stage | What happens |
+|---|---|
+| 01 — Upload artwork | Add packaging images or a PDF. |
+| 02 — Read label | Extract text and identify structured label information. |
+| 03 — Review findings | Inspect evidence, correct fields where needed, and re-run checks. |
+| 04 — Export report | Download the generated PDF report. |
+
+## Architecture
+
+The diagram below shows the main processing path and optional integrations.
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="PackGuard AI system architecture" width="100%">
+</p>
+
+### Main components
+
+| Component | Responsibility |
+|---|---|
+| `app/static/` | Browser-based upload and review dashboard. |
+| `app/main.py` | FastAPI application, upload validation, API endpoints, review workflow and report delivery. |
+| `packguard/pdf_input.py` | PDF input and text-layer handling. |
+| `packguard/preprocess.py` | Image preparation before OCR. |
+| `packguard/ocr_engine.py` | Local OCR engine integration. |
+| `packguard/ocr_escalation.py` | Additional OCR passes when extraction coverage needs improvement. |
+| `packguard/structurer.py` | Converts extracted text into structured packaging fields. |
+| `packguard/rule_engine.py` | Runs configured checks and creates findings. |
+| `packguard/rules.yaml` | Editable rule configuration. |
+| `packguard/explainer.py` | Produces deterministic explanations, with optional LLM wording. |
+| `packguard/report.py` | Builds downloadable PDF reports. |
+| `packguard/review.py` | Applies reviewer corrections and maintains review audit information. |
+| `packguard/gemini_ocr.py` | Optional Gemini OCR integration. |
+
+## Technology stack
+
+- **Language:** Python
+- **Backend/API:** FastAPI, Uvicorn, Pydantic
+- **OCR and image processing:** RapidOCR, OpenCV, NumPy
+- **PDF processing:** PyMuPDF, ReportLab, pypdf
+- **Text matching and configuration:** RapidFuzz, PyYAML
+- **Frontend:** HTML, CSS and JavaScript
+- **Testing:** Pytest, HTTPX
+
+## Getting started
+
+### Prerequisites
+
+- Python 3.12 is recommended for the supplied Windows launcher.
+- Git (if cloning the repository).
+- Internet access may be needed when installing Python dependencies.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kunal77-max/packguard-ai.git
+cd packguard-ai
+```
+
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell**
 
 ```powershell
-$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'Gemini API key' -AsSecureString)).Password
-python -m uvicorn app.main:app
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-With a key configured, **Use Gemini OCR** is enabled by default in the dashboard. It sends artwork images
-and raster PDF pages to Google. Checks use Gemini's extracted values for those pages. Turn it off to run
-RapidOCR locally. Selectable PDF text is read directly. If Gemini is unavailable, the dashboard displays
-the error and you can retry or switch to local OCR. Set `PACKGUARD_GEMINI_MODEL` to override the default
-`gemini-3.5-flash-lite`.
+If PowerShell blocks activation, you can call the environment's Python directly using `.venv\Scripts\python`.
 
-For the optional English fine-print reader on Windows, install Tesseract OCR with English language data and restart PackGuard. The application looks for `tesseract.exe` on PATH and in the standard Program Files installation folder. For a custom installation, run the following in Command Prompt before launching the dashboard.
+**macOS / Linux**
 
-    set "PACKGUARD_TESSERACT=C:\path\to\tesseract.exe"
-
-If the first read misses a declaration on a back panel, PackGuard can straighten and enlarge the region above a detected nutrition heading for a local second read. A facility warning is evidence of possible cross-contact. Ingredient consistency is checked separately. To disable this optional reader, set `PACKGUARD_TESSERACT=0`.
-
-For offset two-column stamps, the dates can anchor the smaller value column to the printed labels. Conflicting or uncertain batch and price readings go to REVIEW. This also works with the existing RapidOCR installation.
-
-## Which nutrients does R03 check?
-
-The general Indian prepacked-food checklist follows FSSAI Labelling and Display Regulation 5(3)(b)(ii). It checks energy, protein, carbohydrate, total sugars, added sugars, total fat and sodium. Saturated fat and trans fat apply above 0.5% total fat in the final food. Cholesterol also requires fat of animal origin. Optional extra nutrients do not replace missing applicable amounts.
-
-Use the dropdown beside the upload to record the fat source if you know the formulation. Leave it as Unknown otherwise. Missing conditional information gets a specific REVIEW. The app records a confirmed choice in the report. API clients may send the multipart field `animal_fat` with `unknown`, `present` or `absent`.
-
-The threshold comparison uses a confidently read amount in grams per 100 g of product. A per-serving or per-100-ml number alone cannot establish a weight percentage. R03 covers nutrient amounts on ordinary foods. Special categories, exemptions, claim-specific declarations, serving and RDA requirements need separate assessment. A report with no detected panel asks the reviewer to check scope. C02 independently checks the printed arithmetic.
-
-Source: https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf (pp. 10–12).
-
-## Tests / demos
-    python -m pytest                       # 166 tests, no OCR models needed
-    python demo.py                         # Noice sample from cached OCR -> report_noice.pdf
-    python samples/make_powerfuel_pdf.py   # makes a text-layer PDF with deliberate label problems
-
-## Layout
-- `packguard/` pipeline code; `packguard/rules.yaml` = editable rules/word lists (validate against real regulations before real use)
-- `app/` FastAPI backend + `app/static/index.html` front end
-- `tests/` tests; `tests/fixtures/` cached OCR output of `samples/`
-- Statuses: PASS (ok) / FLAG (required info missing) / REVIEW (inconsistency or unreadable text)
-
-Automated checks only - not a legal or regulatory approval.
-
-## When a result looks wrong: the diagnostic tool
-
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 ```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Start the application
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Open **http://127.0.0.1:8000** in your browser.
+
+On Windows, after creating `.venv` and installing dependencies, you can also launch the app with:
+
+```text
+START_WINDOWS.bat
+```
+
+## Optional integrations
+
+### Gemini OCR
+
+Gemini OCR is optional. To use it, configure `GEMINI_API_KEY` in the environment where the FastAPI server is running. For example, in PowerShell:
+
+```powershell
+$env:GEMINI_API_KEY = "YOUR_API_KEY"
+python -m uvicorn app.main:app --reload
+```
+
+Do not commit API keys or `.env` files. Keep credentials in environment variables or a local, untracked environment file.
+
+### Anthropic-based explanations
+
+The optional LLM wording path can be enabled with `PACKGUARD_LLM=1` and a valid `ANTHROPIC_API_KEY`, with the `anthropic` package installed. Otherwise, PackGuard AI uses deterministic template explanations.
+
+## API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Health check. |
+| `GET` | `/api/features` | Reports availability of optional Gemini OCR. |
+| `POST` | `/api/analyze` | Accepts artwork files and returns structured analysis results. |
+| `POST` | `/api/review/{report_id}` | Applies reviewer corrections and re-runs verification. |
+| `GET` | `/api/report/{report_id}.pdf` | Downloads the generated PDF report. |
+
+The analysis endpoint accepts one or more supported artwork files (up to the application's configured upload limit). See `app/main.py` for request fields and validation rules.
+
+## Run tests and demos
+
+Run the automated test suite:
+
+```bash
+python -m pytest
+```
+
+The project's validation notes record **166 automated tests passing**. The tests use cached OCR fixtures where appropriate, so the full OCR models are not required for every test.
+
+Run the sample demonstration:
+
+```bash
+python demo.py
+```
+
+For the detailed evaluation cases, timings, and limitations, see [`VALIDATION.md`](VALIDATION.md).
+
+To inspect OCR and extraction behaviour for a particular file, use the diagnostic utility:
+
+```bash
 python tools/diagnose.py path/to/artwork.pdf
-python tools/diagnose.py front.jpg back.jpg --engine paddle     # force an engine
-python tools/diagnose.py artwork.pdf --no-escalate              # one raw OCR pass only
 ```
 
-It prints, per page, which source was used (text layer or OCR), how many text blocks were read, and a table of every
-field (`OK` reliable, `LOW` doubtful, `LBL` label printed but no value, `---` nothing read), the read coverage and the
-non-PASS findings. It also writes to `debug_out/`: every text block with its confidence and box
-(`*_blocks.json`), an overlay image of those boxes (`*_overlay_N.png`) and the full result (`*_result.json`).
-Send that folder when something is misread: it shows whether the cause is OCR (text missing or garbled) or
-structuring (text read correctly but assigned to the wrong field).
+Additional diagnostic options and environment variables are documented in the existing project documentation and command help.
 
-Environment knobs: `PACKGUARD_OCR=paddle|rapidocr|auto` (default auto: RapidOCR, falling back to PaddleOCR if it is
-not installed or fails), `PACKGUARD_OCR_BUDGET` (seconds allowed for the extra OCR passes, default 120), `PACKGUARD_MKLDNN=1`
-(enable oneDNN; off by default because it crashes on some Windows CPUs).
+## Understanding the result statuses
 
-## Cross-check samples
+| Status | Meaning |
+|---|---|
+| **PASS** | The configured check passed based on the available extracted information. |
+| **FLAG** | A configured requirement appears to be missing or not satisfied. |
+| **REVIEW** | The information is uncertain, unreadable, inconsistent, or needs human judgement. |
 
-`samples/crosscheck/` has four synthetic labels with known correct answers (see the README.txt there), each as a
-text-layer PDF and as an image-only `*_img.pdf`. Run `python tools/diagnose.py samples/crosscheck/B_juice.pdf` and
-compare with the expectations. They are also used by `tests/test_robustness.py`.
+A `PASS` is not a certification of compliance. OCR can misread artwork, and the rules cover only the checks implemented in this project. Always verify the source artwork and applicable requirements.
+
+## Evaluation and limitations
+
+The repository includes sample artwork, evaluation outputs, screenshots, and automated tests. The current validation document describes **11 input cases from 7 designs**. These are development samples, not a statistically representative benchmark.
+
+The reported test count and sample outcomes should not be interpreted as a measured regulatory-compliance accuracy. Some packaging categories, exemptions, claim-specific requirements, and context-dependent declarations may require additional checks or expert assessment. Low-confidence or missing information should be reviewed by a qualified person.
+
+## Repository structure
+
+```text
+packguard-ai/
+├── app/
+│   ├── main.py
+│   └── static/              # Web dashboard
+├── packguard/               # OCR, structuring, rules and reporting pipeline
+│   ├── rules.yaml
+│   └── ...
+├── samples/                 # Sample packaging artwork
+├── evaluation/              # Evaluation outputs and dashboard screenshots
+├── tests/                   # Automated tests and fixtures
+├── tools/                   # Diagnostic and evaluation utilities
+├── docs/
+│   ├── architecture.svg
+│   └── images/
+│       └── packguard-dashboard.webp
+├── requirements.txt
+├── VALIDATION.md
+└── README.md
+```
+
+## Future improvements
+
+- Expand the rule library and maintain traceability to applicable source requirements.
+- Improve OCR confidence handling for dense ingredient lists, tables and small print.
+- Add more representative, independently reviewed evaluation datasets.
+- Improve deployment, access control and secure handling of uploaded artwork.
+- Add reviewer workflows and reporting features based on user feedback.
+
+## Disclaimer
+
+PackGuard AI is a software prototype for assisting packaging-artwork review. It is not a substitute for legal advice, regulatory review, laboratory testing, or approval by a qualified authority. Users are responsible for validating extracted information, checking current applicable requirements, and obtaining appropriate human review before printing or distributing packaging.

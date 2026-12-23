@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc">
+<title id="title">PackGuard AI system architecture</title>
+<desc id="desc">Browser dashboard sends packaging artwork to a FastAPI backend. The processing pipeline extracts PDF text or uses OCR, structures label fields, runs configurable rules, creates explanations, supports human review, and exports JSON and PDF results. Gemini OCR and Anthropic explanations are optional.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6550a4"/></marker>
+  <style>
+    .title{font:700 32px Arial,sans-serif;fill:#211b31}
+    .subtitle{font:16px Arial,sans-serif;fill:#625b70}
+    .h{font:700 18px Arial,sans-serif;fill:#211b31}
+    .t{font:14px Arial,sans-serif;fill:#4e475b}
+    .small{font:12px Arial,sans-serif;fill:#625b70}
+    .box{fill:#fff;stroke:#cfc6df;stroke-width:2;rx:16}
+    .purple{fill:#f2edff;stroke:#8a73bd;stroke-width:2;rx:16}
+    .dark{fill:#211b31;stroke:#211b31;stroke-width:2;rx:16}
+    .darkh{font:700 18px Arial,sans-serif;fill:#fff}
+    .darkt{font:14px Arial,sans-serif;fill:#e5def2}
+    .optional{fill:#fbf8ff;stroke:#9a88c2;stroke-width:2;stroke-dasharray:7 5;rx:16}
+    .arrow{fill:none;stroke:#6550a4;stroke-width:3;marker-end:url(#arrow)}
+    .dash{fill:none;stroke:#9a88c2;stroke-width:2.5;stroke-dasharray:7 5;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1400" height="980" fill="#faf9fc"/>
+<text x="60" y="62" class="title">PackGuard AI — System Architecture</text>
+<text x="60" y="92" class="subtitle">From packaging artwork upload to evidence-backed findings and a downloadable review report</text>
+
+<!-- UI -->
+<rect x="60" y="150" width="330" height="135" class="dark"/>
+<text x="85" y="190" class="darkh">Browser Dashboard</text>
+<text x="85" y="220" class="darkt">HTML · CSS · JavaScript</text>
+<text x="85" y="247" class="darkt">Upload · Review · Corrections · Export</text>
+
+<!-- API -->
+<rect x="500" y="150" width="390" height="135" class="purple"/>
+<text x="530" y="190" class="h">FastAPI Application</text>
+<text x="530" y="220" class="t">app/main.py</text>
+<text x="530" y="247" class="t">Validates uploads · coordinates analysis · serves API</text>
+<path d="M390 218 H500" class="arrow"/>
+<text x="410" y="202" class="small">HTTP</text>
+
+<!-- Inputs -->
+<rect x="1030" y="150" width="310" height="135" class="box"/>
+<text x="1060" y="190" class="h">Artwork Inputs</text>
+<text x="1060" y="220" class="t">Images: JPG · PNG · WEBP · TIFF</text>
+<text x="1060" y="247" class="t">PDF: text-layer or scanned pages</text>
+<path d="M1030 218 H890" class="arrow"/>
+<text x="920" y="202" class="small">Upload</text>
+
+<!-- pipeline -->
+<rect x="60" y="380" width="250" height="130" class="box"/>
+<text x="85" y="420" class="h">Input Processing</text>
+<text x="85" y="450" class="t">PDF text extraction</text>
+<text x="85" y="476" class="t">Image preprocessing</text>
+
+<rect x="390" y="380" width="270" height="130" class="purple"/>
+<text x="415" y="420" class="h">OCR Layer</text>
+<text x="415" y="450" class="t">RapidOCR local engine</text>
+<text x="415" y="476" class="t">Adaptive / additional OCR passes</text>
+
+<rect x="740" y="380" width="270" height="130" class="box"/>
+<text x="765" y="420" class="h">Document Structuring</text>
+<text x="765" y="450" class="t">Label fields · claims · declarations</text>
+<text x="765" y="476" class="t">Nutrition values · confidence</text>
+
+<rect x="1090" y="380" width="250" height="130" class="purple"/>
+<text x="1115" y="420" class="h">Rule Engine</text>
+<text x="1115" y="450" class="t">Configured checks</text>
+<text x="1115" y="476" class="t">packguard/rules.yaml</text>
+
+<path d="M695 285 V330 H185 V380" class="arrow"/>
+<text x="380" y="320" class="small">Validated artwork</text>
+<path d="M310 445 H390" class="arrow"/>
+<text x="322" y="429" class="small">Raster pages</text>
+<path d="M660 445 H740" class="arrow"/>
+<text x="670" y="429" class="small">Extracted text</text>
+<path d="M1010 445 H1090" class="arrow"/>
+<text x="1015" y="429" class="small">Structured package</text>
+
+<!-- Optional OCR -->
+<rect x="390" y="565" width="270" height="105" class="optional"/>
+<text x="415" y="603" class="h">Optional Gemini OCR</text>
+<text x="415" y="632" class="t">Cloud OCR when configured</text>
+<path d="M525 565 V510" class="dash"/>
+
+<!-- Explainer -->
+<rect x="740" y="565" width="270" height="105" class="box"/>
+<text x="765" y="603" class="h">Explanations</text>
+<text x="765" y="632" class="t">Deterministic templates by default</text>
+<path d="M875 510 V565" class="arrow"/>
+
+<rect x="1090" y="565" width="250" height="105" class="optional"/>
+<text x="1115" y="603" class="h">Optional Anthropic</text>
+<text x="1115" y="632" class="t">LLM-worded explanations</text>
+<path d="M1090 618 H1010" class="dash"/>
+
+<!-- Review / outputs -->
+<rect x="250" y="760" width="360" height="135" class="dark"/>
+<text x="280" y="800" class="darkh">Human Review Workflow</text>
+<text x="280" y="830" class="darkt">Inspect evidence · correct fields</text>
+<text x="280" y="857" class="darkt">Record reason · re-run checks · audit trail</text>
+
+<rect x="760" y="760" width="300" height="135" class="purple"/>
+<text x="790" y="800" class="h">Analysis Results</text>
+<text x="790" y="830" class="t">PASS · FLAG · REVIEW</text>
+<text x="790" y="857" class="t">Structured JSON response</text>
+
+<rect x="1130" y="760" width="210" height="135" class="box"/>
+<text x="1155" y="800" class="h">PDF Report</text>
+<text x="1155" y="830" class="t">Evidence and findings</text>
+<text x="1155" y="857" class="t">Download endpoint</text>
+
+<path d="M1215 510 V715 H430 V760" class="arrow"/>
+<text x="865" y="704" class="small">Findings for reviewer</text>
+<path d="M610 827 H760" class="arrow"/>
+<text x="640" y="810" class="small">Reviewed result</text>
+<path d="M1060 827 H1130" class="arrow"/>
+<text x="1070" y="810" class="small">Export</text>
+
+<text x="60" y="945" class="small">Optional integrations are only used when configured. Automated outcomes assist review and are not regulatory approval.</text>
+</svg>
