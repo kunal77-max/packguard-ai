@@ -1,0 +1,558 @@
+{
+  "id": "powerfuel",
+  "fields": {
+    "product_name": {
+      "value": "PowerFuel Protein Bar",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "ingredients": {
+      "value": [
+        "Whey Protein",
+        "Peanuts",
+        "Glucose Syrup",
+        "Sugar",
+        "Cocoa Butter",
+        "Soy Lecithin"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "allergen_declaration": {
+      "value": [
+        "milk"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": true,
+      "wording": "Allergen Declaration: Contains Milk",
+      "precautionary": false,
+      "direct": [
+        "milk"
+      ]
+    },
+    "fssai_numbers": {
+      "value": [
+        "10020022000123"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "batch_number": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "mfd": {
+      "value": "10/08/2026",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "use_by": {
+      "value": "10/02/2027",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mrp": {
+      "value": 99.0,
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "net_quantity": {
+      "value": "60g",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_phone": {
+      "value": "1800-123-4567",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_email": {
+      "value": "care@powerfuel.example",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    }
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "source": "text_layer",
+      "text": "PowerFuel\nProtein Bar\n15g Protein\nNo Added Sugar"
+    },
+    {
+      "page": 2,
+      "source": "text_layer",
+      "text": "Ingredients: Whey Protein, Peanuts, Glucose Syrup,\nSugar, Cocoa Butter, Soy Lecithin.\nAllergen Declaration: Contains Milk\nNUTRITIONAL INFORMATION\nNutrients\nPer 100 g\nRDA % per serve\nEnergy (kcal)\n400\n4.0\nProtein (g)\n9.0\n-\nCarbohydrate (g)\n40.0\n-\nTotal Sugars (g)\n20.0\n-\nAdded Sugars (g)\n12.0\n-\nTotal Fat (g)\n22.7\n6.5\nSaturated Fat (g)\n8.0\n7.0\nTrans Fat (g)\n0.0\n0.0\nCholesterol (mg)\n0.0\n-\nSodium (mg)\n150.0\n1.5\nMFD:\n10/08/2026\nUSE BY:\n10/02/2027\nMRP:\n99.00\nNET WEIGHT:\n60g\nFSSAI Lic. No. 10020022000123\nCustomer care: 1800-123-4567, care@powerfuel.example"
+    }
+  ],
+  "overall": "NEEDS CORRECTION",
+  "counts": {
+    "PASS": 12,
+    "FLAG": 1,
+    "REVIEW": 3
+  },
+  "from_ocr": false,
+  "files": [
+    "powerfuel_bar.pdf"
+  ],
+  "product_name": "PowerFuel Protein Bar",
+  "findings": [
+    {
+      "rule_id": "R01",
+      "category": "Mandatory information",
+      "title": "Product name",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "PowerFuel Protein Bar",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R02",
+      "category": "Mandatory information",
+      "title": "Ingredients",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "Whey Protein",
+          "Peanuts",
+          "Glucose Syrup",
+          "Sugar",
+          "Cocoa Butter",
+          "Soy Lecithin"
+        ],
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R03",
+      "category": "Mandatory information",
+      "title": "Nutrition information",
+      "status": "PASS",
+      "message": "Applicable nutrient amounts are present.",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R04",
+      "category": "Mandatory information",
+      "title": "FSSAI licence number",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "10020022000123"
+        ],
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R05",
+      "category": "Mandatory information",
+      "title": "Batch number",
+      "status": "FLAG",
+      "message": "missing",
+      "kind": "",
+      "evidence": {},
+      "explanation": "Required information is missing: batch number.",
+      "recommendation": "Add batch number to the packaging.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R06",
+      "category": "Mandatory information",
+      "title": "Manufacturing date",
+      "status": "PASS",
+      "message": "Read: 10/08/2026",
+      "kind": "",
+      "evidence": {
+        "value": "10/08/2026",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R07",
+      "category": "Mandatory information",
+      "title": "Use-by / expiry date",
+      "status": "PASS",
+      "message": "Read: 10/02/2027",
+      "kind": "",
+      "evidence": {
+        "value": "10/02/2027",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R08",
+      "category": "Mandatory information",
+      "title": "MRP",
+      "status": "PASS",
+      "message": "Read: 99.0",
+      "kind": "",
+      "evidence": {
+        "value": 99.0,
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R09",
+      "category": "Mandatory information",
+      "title": "Net quantity (net weight)",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "60g",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R10",
+      "category": "Mandatory information",
+      "title": "Customer care details",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "phone": "1800-123-4567",
+        "email": "care@powerfuel.example"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R11",
+      "category": "Mandatory information",
+      "title": "Allergen declaration",
+      "status": "PASS",
+      "message": "Declaration read: Allergen Declaration: Contains Milk",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "milk"
+        ],
+        "wording": "Allergen Declaration: Contains Milk"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C01",
+      "category": "Date checks",
+      "title": "Use-by date is after manufacturing date",
+      "status": "PASS",
+      "message": "10/08/2026 -> 10/02/2027 (184 days shelf life)",
+      "kind": "",
+      "evidence": {
+        "mfd": "10/08/2026",
+        "use_by": "10/02/2027"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C02",
+      "category": "Nutrition checks",
+      "title": "Nutrition values are internally consistent",
+      "status": "PASS",
+      "message": "energy matches macros (estimated 400.3 kcal vs printed 400)",
+      "kind": "",
+      "evidence": {
+        "energy_matches_macros": true,
+        "energy_estimated_kcal": 400.3,
+        "sugars_le_carbohydrate": true,
+        "added_le_total_sugars": true,
+        "sat_plus_trans_le_total_fat": true
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C03",
+      "category": "Marketing claims",
+      "title": "Protein claim matches nutrition table",
+      "status": "REVIEW",
+      "message": "front claims 15 g protein but the table shows 9 g per 100 g (check whether the claim is per serve and the table per 100 g)",
+      "kind": "",
+      "evidence": {
+        "claimed_g": 15.0,
+        "table_per_100g": 9.0
+      },
+      "explanation": "The front of the pack claims 15 g protein, but the nutrition table shows 9 g per 100 g.",
+      "recommendation": "Review the values before printing: confirm whether the claim is per serve or per 100 g, and correct the claim or the table so they agree.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "C04",
+      "category": "Marketing claims",
+      "title": "\"No added sugar\" claim",
+      "status": "REVIEW",
+      "message": "table lists added sugars 12 g; ingredients include: Glucose Syrup, Sugar",
+      "kind": "",
+      "evidence": {
+        "reasons": [
+          "table lists added sugars 12 g",
+          "ingredients include: Glucose Syrup, Sugar"
+        ]
+      },
+      "explanation": "The pack says \"No added sugar\", but the checker found a possible inconsistency: table lists added sugars 12 g; ingredients include: Glucose Syrup, Sugar.",
+      "recommendation": "Review the claim against the ingredient list and the \"Added Sugars\" row before printing; reword or remove the claim if it cannot be supported.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "C05",
+      "category": "Allergens",
+      "title": "Declared allergens match ingredients",
+      "status": "REVIEW",
+      "message": "ingredients suggest peanut, soy but they are not in the declaration",
+      "kind": "",
+      "evidence": {
+        "in_ingredients": [
+          "milk",
+          "peanut",
+          "soy"
+        ],
+        "declared": [
+          "milk"
+        ]
+      },
+      "explanation": "The allergen declaration appears to be incomplete: ingredients suggest peanut, soy but they are not in the declaration.",
+      "recommendation": "Check the ingredient list against the allergen declaration and add any missing allergen.",
+      "explanation_source": "template"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "no_added_sugar",
+      "confidence": 1.0,
+      "source": "front"
+    },
+    {
+      "claim": "protein_g",
+      "value": 15.0,
+      "confidence": 1.0,
+      "source": "front"
+    }
+  ],
+  "nutrition": {
+    "energy": {
+      "per_100g": 400.0,
+      "rda_pct": 4.0,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "400",
+        "rda_pct": "4.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "protein": {
+      "per_100g": 9.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "9.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "carbohydrate": {
+      "per_100g": 40.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "40.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "total_sugars": {
+      "per_100g": 20.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "20.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "added_sugars": {
+      "per_100g": 12.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "12.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "total_fat": {
+      "per_100g": 22.7,
+      "rda_pct": 6.5,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "22.7",
+        "rda_pct": "6.5"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "confirmed_grams_per_100g": true
+    },
+    "saturated_fat": {
+      "per_100g": 8.0,
+      "rda_pct": 7.0,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "8.0",
+        "rda_pct": "7.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "trans_fat": {
+      "per_100g": 0.0,
+      "rda_pct": 0.0,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0",
+        "rda_pct": "0.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "cholesterol": {
+      "per_100g": 0.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "sodium": {
+      "per_100g": 150.0,
+      "rda_pct": 1.5,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "150.0",
+        "rda_pct": "1.5"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    }
+  },
+  "nutrition_columns": {
+    "per_100g": "Per 100 g",
+    "rda_pct": "RDA % per serving"
+  },
+  "notes": [
+    "Automated checks only - not a legal or regulatory approval."
+  ],
+  "coverage": {
+    "read": 10.0,
+    "total": 11,
+    "missing": [
+      "batch number"
+    ]
+  },
+  "seconds": 0.022,
+  "input_sha256": {
+    "powerfuel_bar.pdf": "25a8c309d9ceeba1c058e449e0e208cf3115bd1dba7c6e94e5a0d2542cbe0e94"
+  }
+}

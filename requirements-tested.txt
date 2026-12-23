@@ -1,0 +1,16 @@
+# Direct dependency versions from validation, not a full cross-platform lockfile.
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+pymupdf==1.26.6
+opencv-python==5.1.0.95
+numpy==2.3.5
+rapidfuzz==3.14.7
+pyyaml==6.0.3
+reportlab==4.4.9
+fastapi==0.141.1
+pydantic==2.13.4
+uvicorn==0.52.1
+python-multipart==0.0.32
+pytest==9.2.0
+pypdf==6.21.4
+httpx==0.28.1

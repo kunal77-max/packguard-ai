@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PackGuard AI</title>
+<link rel="stylesheet" href="/workspace.css">
+</head>
+<body>
+<div class="wrap" id="workspace" data-state="idle">
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="PackGuard AI home"><span class="brand-mark" aria-hidden="true">&#9670;</span><span>PackGuard<span class="brand-ai"> AI</span></span></a>
+    <span class="top-caption">Packaging inspection workspace</span>
+  </header>
+
+  <main>
+    <div class="workbench">
+      <section class="intake" aria-labelledby="intake-title">
+        <div class="eyebrow">PRE-PRINT LABEL REVIEW</div>
+        <h1 id="intake-title">Check it before<br>you <em>print it.</em></h1>
+        <p class="intro">Upload your food packaging artwork to check label requirements and review the evidence behind each finding.</p>
+
+        <div class="upload-card">
+          <div class="upload-heading">
+            <h2>Packaging artwork</h2>
+            <span class="file-count" id="file-count">0 files</span>
+          </div>
+          <button type="button" class="drop" id="drop">
+            <span class="upload-icon" aria-hidden="true">&#8593;</span>
+            <span><strong>Drop artwork here or browse</strong>
+            <small>JPG, PNG, WEBP, TIFF or one PDF<br>Up to 4 files &middot; 15 MB each</small></span>
+          </button>
+          <input id="picker" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.pdf">
+          <ul class="files" id="files"></ul>
+          <div id="preview" class="preview"></div>
+          <label class="cloud-option">
+            <input type="checkbox" id="preprint" checked>
+            <span>Pre-print artwork<small>Uncheck to check a finished pack with production values.</small></span>
+          </label>
+          <details class="formulation">
+            <summary>Optional formulation details</summary>
+            <div class="setting">
+              <label for="animal-fat">Does the product contain animal-derived fat?</label>
+              <select id="animal-fat" aria-describedby="animal-fat-help">
+                <option value="unknown">Unknown</option>
+                <option value="absent">Confirmed absent</option>
+                <option value="present">Confirmed present</option>
+              </select>
+            </div>
+            <p class="note" id="animal-fat-help">Used to determine whether the nutrition label needs a cholesterol declaration.</p>
+            <label class="formulation-reference" id="formulation-reference" hidden>
+              Formulation reference (optional)
+              <input id="animal-fat-reference" type="text" maxlength="250" placeholder="e.g. Approved product specification v2">
+            </label>
+          </details>
+          <label class="cloud-option" id="gemini-option" hidden>
+            <input type="checkbox" id="gemini-ocr">
+            <span>Use Gemini OCR<small>Sends artwork images and raster PDF pages to Google.</small></span>
+          </label>
+          <button class="primary launch" id="go" disabled><span id="go-label">Analyse packaging</span><span aria-hidden="true">&#8599;</span></button>
+          <div class="status" id="status" role="status"></div>
+          <div class="err" id="err" role="alert" hidden></div>
+        </div>
+      </section>
+
+      <aside class="scanner" aria-label="Artwork scanner">
+        <div class="scanner-top"><span><span class="scanner-dot"></span> ARTWORK SCANNER</span><span id="scanner-state">AWAITING ARTWORK</span></div>
+        <div class="scanner-scene">
+          <div class="target">
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+            <button type="button" class="pack" id="specimen" aria-label="Show back of label specimen" aria-pressed="false">
+              <span class="pack-float" aria-hidden="true">
+                <span class="pack-turn">
+                  <span class="pack-side pack-front">
+                    <span class="pack-seal"></span>
+                    <span class="pack-face">
+                      <span class="pack-kicker">PACKGUARD / ARTWORK</span>
+                      <span class="pack-title">Label<br>specimen</span>
+                      <span class="pack-lines"></span>
+                      <span class="pack-barcode"></span>
+                    </span>
+                    <span class="pack-seal"></span>
+                  </span>
+                  <span class="pack-side pack-back">
+                    <span class="pack-seal"></span>
+                    <span class="pack-face">
+                      <span class="pack-kicker">PACKGUARD / BACK LABEL</span>
+                      <span class="pack-facts">
+                        <strong>Nutrition facts</strong>
+                        <span>Serving size <b>30 g</b></span>
+                        <span>Energy <b>120 kcal</b></span>
+                        <span>Protein <b>4 g</b></span>
+                        <span>Total fat <b>3 g</b></span>
+                      </span>
+                      <span class="pack-kicker">INGREDIENTS</span>
+                      <span class="pack-lines"></span>
+                      <span class="pack-barcode"></span>
+                    </span>
+                    <span class="pack-seal"></span>
+                  </span>
+                </span>
+              </span>
+            </button>
+            <div class="scan-beam"></div>
+            <div class="callout callout-top" aria-hidden="true">DECLARATIONS</div>
+            <div class="callout callout-bottom" aria-hidden="true">LABEL EVIDENCE</div>
+          </div>
+        </div>
+        <div class="scanner-bottom"><span>SCAN FIELD</span><span class="scanner-scale" aria-hidden="true"></span><button type="button" class="motion-toggle" id="motion-toggle">Pause motion</button></div>
+      </aside>
+    </div>
+
+    <ol class="workflow" aria-label="Analysis workflow">
+      <li data-step="1" aria-current="step"><span>01</span> Upload artwork</li>
+      <li data-step="2"><span>02</span> Read label</li>
+      <li data-step="3"><span>03</span> Review findings</li>
+      <li data-step="4"><span>04</span> Export report</li>
+    </ol>
+
+    <section id="results" aria-label="Analysis results" hidden></section>
+  </main>
+  <footer>PackGuard AI runs automated checks only. It does not give legal or regulatory approval. Have a qualified person review the final artwork.</footer>
+</div>
+
+<script>
+const MAX_FILES = 4, MAX_MB = 15;
+const $ = id => document.getElementById(id);
+let chosen = [];
+let previewURLs = [];
+let busy = false;
+const scanner = document.querySelector(".scanner");
+const specimen = $("specimen");
+function showSpecimenBack(show){
+  specimen.setAttribute("aria-pressed", String(show));
+}
+specimen.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse" && matchMedia("(any-hover: hover)").matches) showSpecimenBack(true);
+});
+specimen.addEventListener("pointerleave", event => {
+  if (event.pointerType === "mouse" && matchMedia("(any-hover: hover)").matches) showSpecimenBack(false);
+});
+specimen.onclick = () => showSpecimenBack(specimen.getAttribute("aria-pressed") !== "true");
+$("motion-toggle").onclick = () => {
+  const paused = scanner.classList.toggle("paused");
+  $("motion-toggle").textContent = paused ? "Resume motion" : "Pause motion";
+};
+
+const BLURB = {
+  "NEEDS CORRECTION": "Required information is missing. Fix the flagged items before printing.",
+  "NEEDS REVIEW": "Nothing required is confirmed missing, but some items need a human check before printing.",
+  "COULD NOT READ RELIABLY": "Too little of this file could be read to check it. Upload a clearer or upright PDF/image, or check it by hand. Nothing below should be taken as a result.",
+  "NO ISSUES DETECTED": "The automated checks found no issues. This is not a legal or regulatory approval."
+};
+const CLAIMS = {no_added_sugar:"No added sugar", no_palm_oil:"No palm oil", no_preservatives:"No preservatives", high_protein:"High protein", protein_g:"Protein amount"};
+const NUTRIENTS = {energy:"Energy (kcal)",protein:"Protein (g)",carbohydrate:"Carbohydrate (g)",total_sugars:"Total sugars (g)",added_sugars:"Added sugars (g)",total_fat:"Total fat (g)",saturated_fat:"Saturated fat (g)",trans_fat:"Trans fat (g)",cholesterol:"Cholesterol (mg)",sodium:"Sodium (mg)",dietary_fibre:"Dietary fibre (g)",monounsaturated_fat:"Monounsaturated fat (g)",polyunsaturated_fat:"Polyunsaturated fat (g)"};
+
+// tiny safe DOM helper: text always goes through textContent (OCR text is untrusted)
+function el(tag, props = {}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props)){ if (k==="class") e.className=v; else if (k==="text") e.textContent=v; else e.setAttribute(k,v); }
+  kids.flat().forEach(c => c && e.append(c));
+  return e;
+}
+const badge = s => el("span",{class:"badge s-"+s,text:s});
+
+function setWorkspaceState(state, label, step){
+  $("workspace").dataset.state = state;
+  $("scanner-state").textContent = label;
+  document.querySelector(".workflow [aria-current]")?.removeAttribute("aria-current");
+  document.querySelector(`.workflow [data-step="${step}"]`).setAttribute("aria-current", "step");
+}
+
+function renderFiles(){
+  $("animal-fat").value = "unknown";
+  $("animal-fat-reference").value = "";
+  $("formulation-reference").hidden = true;
+  $("results").hidden = true;
+  $("err").hidden = true;
+  $("file-count").textContent = `${chosen.length} ${chosen.length === 1 ? "file" : "files"}`;
+  setWorkspaceState(chosen.length ? "ready" : "idle", chosen.length ? "ARTWORK QUEUED" : "AWAITING ARTWORK", 1);
+  const ul = $("files"); ul.replaceChildren();
+  chosen.forEach((f,i)=>{
+    const b = el("button",{type:"button","aria-label":"Remove "+f.name,text:"×"});
+    b.onclick = () => { if(busy) return; chosen.splice(i,1); renderFiles(); };
+    ul.append(el("li",{}, el("span",{text:f.name}), b));
+  });
+  $("go").disabled = chosen.length === 0 || busy;
+  previewURLs.forEach(URL.revokeObjectURL); previewURLs=[];
+  $("preview").replaceChildren();
+  chosen.forEach(f=>{if(f.type.startsWith("image/")){const url=URL.createObjectURL(f);previewURLs.push(url);$("preview").append(el("figure",{},el("img",{src:url,alt:f.name}),el("figcaption",{text:f.name})));}});
+}
+function addFiles(list){
+  if(busy) return;
+  $("err").hidden = true;
+  for (const f of list){
+    if (chosen.length >= MAX_FILES) { renderFiles(); return showErr(`You can upload at most ${MAX_FILES} files.`); }
+    if (f.size > MAX_MB*1024*1024) { renderFiles(); return showErr(`${f.name} is larger than ${MAX_MB} MB.`); }
+    chosen.push(f);
+  }
+  renderFiles();
+}
+function showErr(m){ const e=$("err"); e.textContent=m; e.hidden=false; }
+
+const drop = $("drop"), picker = $("picker");
+const gemini = $("gemini-ocr");
+$("animal-fat").onchange = () => {
+  $("formulation-reference").hidden = $("animal-fat").value === "unknown";
+};
+fetch("/api/features").then(response => response.json()).then(features => {
+  $("gemini-option").hidden = features.gemini_ocr !== true;
+  gemini.checked = features.gemini_ocr === true;
+}).catch(() => {});
+drop.onclick = () => picker.click();
+picker.onchange = () => { addFiles(picker.files); picker.value=""; };
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+
+$("go").onclick = async () => {
+  if (busy || !chosen.length) return;
+  $("err").hidden = true;
+  $("results").hidden = true;
+  const fd = new FormData();
+  fd.append("animal_fat", $("animal-fat").value);
+  if ($("animal-fat").value !== "unknown") {
+    fd.append("animal_fat_reference", $("animal-fat-reference").value.trim());
+  }
+  fd.append("preprint", $("preprint").checked);
+  if (gemini.checked) fd.append("gemini_ocr", "true");
+  chosen.forEach(f => fd.append("files", f));
+  busy = true;
+  $("go").disabled = drop.disabled = $("animal-fat").disabled = $("preprint").disabled = gemini.disabled = true;
+  $("animal-fat-reference").disabled = true;
+  $("files").querySelectorAll("button").forEach(button => button.disabled = true);
+  $("go-label").textContent = "Analysing packaging";
+  setWorkspaceState("scanning", "ANALYSIS IN PROGRESS", 2);
+  const s = $("status");
+  s.replaceChildren(el("span",{class:"spin","aria-hidden":"true"}), "Reading the artwork. Photos and rotated pages can take a few minutes.");
+  try{
+    const r = await fetch("/api/analyze",{method:"POST",body:fd});
+    const data = await r.json().catch(()=>({}));
+    if (!r.ok){
+      const d = typeof data.detail === "string" ? data.detail : (data.detail ? JSON.stringify(data.detail) : "");
+      throw new Error(d || `The server returned an error (HTTP ${r.status}). Check the terminal window that is running the server for details.`);
+    }
+    render(data);
+    s.textContent = "";
+  }catch(e){
+    s.textContent = "";
+    setWorkspaceState("error", "ANALYSIS FAILED", 1);
+    showErr(e instanceof TypeError ? "Could not reach the server. Is it still running?" : e.message);
+  }finally{
+    busy = false;
+    $("go").disabled = drop.disabled = $("animal-fat").disabled = $("preprint").disabled = gemini.disabled = false;
+    $("animal-fat-reference").disabled = false;
+    $("files").querySelectorAll("button").forEach(button => button.disabled = false);
+    $("go-label").textContent = "Analyse packaging";
+  }
+};
+
+function renderReview(d, root){
+  const det=el("details",{},el("summary",{text:"Inspect and correct extracted fields"}));
+  det.append(el("p",{class:"note",text:"Check values against the artwork before confirming them. Separate ingredient items and licence numbers with semicolons."}));
+  const grid=el("div",{class:"review-grid"}), inputs={};
+  for(const [name,f] of Object.entries(d.fields || {})){
+    const label = name.replaceAll("_"," ");
+    const value=String(f.wording || (Array.isArray(f.value)?f.value.join("; "):f.value??""));
+    const input=el("textarea",{"aria-label":label,maxlength:"4000"});input.value=value;
+    inputs[name]={input,value};
+    const manual=(d.audit||[]).some(a=>a.field===name);
+    grid.append(el("label",{},label,el("span",{class:"note",text:manual?" ? manually transcribed":f.found?(f.reliable?" ? read":" ? uncertain"):" ? not read"}),input));
+  }
+  det.append(grid);
+  const reason=el("input",{placeholder:"Reason for correction (required)","aria-label":"Reason for correction",maxlength:"500"});
+  const btn=el("button",{class:"primary",text:"Re-run checks with corrections"});
+  const status=el("p",{class:"note",role:"status"});
+  btn.onclick=async()=>{const changes={};for(const [key,{input,value}] of Object.entries(inputs)){if(input.value!==value)changes[key]=input.value;}
+    if(!Object.keys(changes).length){status.textContent="Change at least one field first.";return;}
+    if(reason.value.trim().length<3){status.textContent="Add a reason for the correction.";return;}
+    btn.disabled=true; status.textContent="Rechecking corrected fields…";
+    try{const response=await fetch(`/api/review/${d.id}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({changes,reason:reason.value})});const next=await response.json();if(!response.ok)throw new Error(typeof next.detail==="string"?next.detail:"Correction was not accepted.");if(det.isConnected && !root.hidden) render(next);}catch(e){status.textContent=e.message;}finally{btn.disabled=false;}
+  };
+  det.append(el("div",{class:"review-actions"},reason,btn,status));root.append(det);
+  if(d.audit?.length)root.append(el("p",{class:"manual",text:`${d.audit.length} reviewer transcription(s) recorded. Original readings and reasons are retained in the JSON export; changes also appear in the PDF.`}));
+  const download=el("button",{class:"ghost",text:"Export result JSON"});download.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));const a=el("a",{href:url,download:"packguard-result.json"});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};return download;
+}
+
+function render(d){
+  const root = $("results"); root.replaceChildren();
+  const key = d.overall.replaceAll(" ","_");
+  root.append(el("div",{class:"overall o-"+key},
+    el("div",{class:"eyebrow",text:"ANALYSIS RESULTS"}), el("h2",{text:d.overall,tabindex:"-1"}), el("p",{text:BLURB[d.overall]||""}),
+    el("div",{class:"counts"}, el("span",{text:`${d.counts.PASS} passed`}), el("span",{text:`${d.counts.FLAG} flagged (missing)`}), el("span",{text:`${d.counts.REVIEW} to review`}))));
+
+  const geminiUsed = Boolean(d.gemini_reading);
+  const sub = [d.product_name, d.files.join(", "), geminiUsed ? "Gemini OCR" : d.from_ocr ? "local OCR" : "exact text layer"].filter(Boolean).join("  ·  ");
+  const act = el("div",{class:"row"}, d.report_available===false
+                   ? el("span",{class:"note",text:"The PDF report could not be generated for this file, but the results below are complete."})
+                   : el("a",{class:"ghost",href:`/api/report/${d.id}.pdf`,download:"packguard_report.pdf",text:"Download PDF report"}),
+                 el("span",{class:"note",text:sub}));
+  root.append(act);
+  const jsonExport = renderReview(d, root);
+  act.insertBefore(jsonExport, act.lastElementChild);
+  act.querySelectorAll("button, a").forEach(control => control.addEventListener("click", () => {
+    setWorkspaceState("complete", "RESULT READY", 4);
+  }));
+  if (d.coverage) root.append(el("p",{class:"note",text:`Read coverage: ${d.coverage.read}/${d.coverage.total} expected label items were read.`}));
+  const nr = d.findings.filter(f=>f.kind==="not_detected");
+  const grouped = nr.length >= 3;
+  const issues = d.findings.filter(f=>f.status!=="PASS" && !(grouped && f.kind==="not_detected"));
+  if (grouped) issues.push({status:"REVIEW", title:`Not read (${nr.length} items)`, kind:"group",
+    message:"These items could not be read from this file: " + nr.map(f=>f.title).join(", ") + ".",
+    recommendation:"Check them by hand, or upload a clearer file. Not being read does not mean they are missing."});
+  root.append(el("h3",{text:issues.length ? `Needs attention (${issues.length})` : "Needs attention"}));
+  if (!issues.length) root.append(el("p",{class:"note",text:"No issues or warnings."}));
+  issues.forEach(f=>{
+    const box = el("div",{class:"issue"}, el("div",{class:"t"}, badge(f.status), el("span",{text:f.title})),
+      el("p",{}, el("span",{class:"k",text:"Finding: "}), f.message));
+    if (f.explanation){
+      const p = el("p",{}, el("span",{class:"k",text:"Explanation: "}), f.explanation);
+      if (f.explanation_source==="llm") p.append(el("span",{class:"ai",text:"AI-assisted"}));
+      box.append(p);
+    }
+    if (f.recommendation) box.append(el("p",{class:"rec"}, el("span",{class:"k",text:"Recommended: "}), f.recommendation));
+    if (f.evidence && Object.keys(f.evidence).length) box.append(el("p",{class:"evidence",text:"Evidence: "+JSON.stringify(f.evidence)}));
+    root.append(box);
+  });
+
+  root.append(el("h3",{text:"All checks"}));
+  const cats = [...new Set(d.findings.map(f=>f.category))];
+  cats.forEach((c,i)=>{
+    const list = d.findings.filter(f=>f.category===c);
+    const det = el("details",{}, el("summary",{text:`${c} (${list.filter(f=>f.status==="PASS").length}/${list.length} passed)`}));
+    list.forEach(f=>det.append(el("div",{class:"chk"}, badge(f.status), el("span",{class:"n",text:f.title}), el("span",{class:"m",text:f.message}))));
+    if (i===0) det.open = true;
+    root.append(det);
+  });
+
+  root.append(el("h3",{text:"Marketing claims detected"}));
+  if (d.claims.length){
+    const rows = d.claims.map(c=>el("tr",{}, el("td",{text:(CLAIMS[c.claim]||c.claim)+(c.value!=null?` (${c.value} g)`:"")}), el("td",{text:c.source === "artwork" ? "Artwork" : c.source+" of pack"}), el("td",{text:geminiUsed && c.source === "artwork" ? "Gemini" : d.from_ocr?String(c.confidence):"exact text"})));
+    root.append(el("div",{class:"tbl"}, el("table",{}, el("tr",{}, el("th",{text:"Claim"}),el("th",{text:"Where"}),el("th",{text:d.from_ocr?"OCR confidence":"Source"})), rows)));
+  } else root.append(el("p",{class:"note",text:"No claims were detected in the text that was read."}));
+  if (d.from_ocr) root.append(el("p",{class:"note",text:"A claim in text the OCR could not read cannot be listed here: “not detected” does not mean “not claimed”."}));
+
+  const keys = Object.keys(NUTRIENTS).filter(k=>d.nutrition[k]);
+  if (keys.length){
+    root.append(el("h3",{text:"Extracted nutrition values"}));
+    root.append(el("p",{class:"note",text:"Compare these with the artwork. Values marked “low” were read with low OCR confidence."}));
+    const columns = Object.entries(d.nutrition_columns || {per_100g:"Per 100 g",rda_pct:"RDA % per serving"});
+    const rows = keys.map(k => {
+      const r = d.nutrition[k];
+      const cells = columns.map(([col]) => el("td",{text:r.printed?.[col] ?? r[col] ?? "-"}));
+      const confidence = geminiUsed ? "Artwork reading" : d.from_ocr ? r.confidence + (r.reliable ? "" : " (low)") : "exact text";
+      return el("tr",{},el("td",{text:NUTRIENTS[k]}),...cells,el("td",{text:confidence}));
+    });
+    const headings = ["Nutrient",...columns.map(([,label]) => label),d.from_ocr ? "OCR confidence" : "Source"];
+    root.append(el("div",{class:"tbl"},el("table",{},el("tr",{},...headings.map(text => el("th",{text}))),rows)));
+
+  }
+  const evidence = el("details",{},el("summary",{text:"Source text — inspect the extraction"}));
+  (d.evidence||[]).forEach(p=>evidence.append(el("h3",{text:`Reading ${p.page} · ${p.source}`}),el("pre",{text:p.text})));
+  root.append(evidence);
+  d.notes.forEach(n=>root.append(el("p",{class:"note",text:n})));
+  root.hidden = false;
+  setWorkspaceState("complete", "RESULT READY", 3);
+  root.querySelector("h2").focus({preventScroll:true});
+  root.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",block:"start"});
+}
+</script>
+</body>
+</html>

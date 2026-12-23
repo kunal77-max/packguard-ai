@@ -1,0 +1,506 @@
+{
+  "id": "B_juice_img",
+  "fields": {
+    "product_name": {
+      "value": "MANGO DELIGHT",
+      "confidence": 0.96,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "ingredients": {
+      "value": [
+        "Water",
+        "Sugar",
+        "Mango Pulp (18%)",
+        "Acidity Regulator (330)",
+        "Preservative (211)",
+        "Stabilizer (440)",
+        "Added Flavour (Natural Identical)"
+      ],
+      "confidence": 0.98,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "allergen_declaration": {
+      "value": [],
+      "confidence": 0.97,
+      "reliable": true,
+      "found": true,
+      "label_seen": true,
+      "wording": "ALLERGENINFORMATION:None",
+      "precautionary": false,
+      "direct": []
+    },
+    "fssai_numbers": {
+      "value": [
+        "11521999000321"
+      ],
+      "confidence": 0.98,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "batch_number": {
+      "value": "MD7781Pkdon",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mfd": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "use_by": {
+      "value": "05/2027",
+      "confidence": 0.99,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mrp": {
+      "value": 20.0,
+      "confidence": 0.99,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "net_quantity": {
+      "value": "200ml",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_phone": {
+      "value": "1800-555-0101",
+      "confidence": 0.99,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_email": {
+      "value": "hello@mangodelight.example",
+      "confidence": 0.99,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    }
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "source": "ocr_fallback",
+      "text": "MANGO DELIGHT\nFruit drink with real pulp\nNOADDEDPRESERVATIVES"
+    },
+    {
+      "page": 2,
+      "source": "ocr_fallback",
+      "text": "INGREDIENTS: Water, Sugar, Mango Pulp (18%), Acidity Regulator (330),\nPreservative (211), Stabilizer (440),Added Flavour (Natural Identical).\nALLERGENINFORMATION:None\nNUTRITIONINFORMATION\nNutrient\nPer 100 ml\nEnergy (kcal)\n58.0\nProtein (g)\n0.2\nCarbohydrate (g)\n14.2\nTotal Sugars (g)\n13.9\nAdded Sugars (g)\n10.0\nTotal Fat (g)\n0.1\nSaturated Fat (g)\n0.0\nTrans Fat (g)\n0.0\nCholesterol (mg)\n0\nSodium (mg)\n12\nNetVolume:200ml\nBatch:MD7781Pkdon:05/11/2026\nUse by: 05/2027\nMRP Rs.20.00\nFSSAlLic.No.11521999000321\nCustomercare:1800-555-0101|hello@mangodelight.example"
+    }
+  ],
+  "overall": "NEEDS REVIEW",
+  "counts": {
+    "PASS": 12,
+    "FLAG": 0,
+    "REVIEW": 2
+  },
+  "from_ocr": true,
+  "files": [
+    "B_juice_img.pdf"
+  ],
+  "product_name": "MANGO DELIGHT",
+  "findings": [
+    {
+      "rule_id": "R01",
+      "category": "Mandatory information",
+      "title": "Product name",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "MANGO DELIGHT",
+        "confidence": 0.96
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R02",
+      "category": "Mandatory information",
+      "title": "Ingredients",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "Water",
+          "Sugar",
+          "Mango Pulp (18%)",
+          "Acidity Regulator (330)",
+          "Preservative (211)",
+          "Stabilizer (440)",
+          "Added Flavour (Natural Identical)"
+        ],
+        "confidence": 0.98
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R03",
+      "category": "Mandatory information",
+      "title": "Nutrition information",
+      "status": "PASS",
+      "message": "Applicable nutrient amounts are present.",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R04",
+      "category": "Mandatory information",
+      "title": "FSSAI licence number",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "11521999000321"
+        ],
+        "confidence": 0.98
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R05",
+      "category": "Mandatory information",
+      "title": "Batch number",
+      "status": "PASS",
+      "message": "Read: MD7781Pkdon",
+      "kind": "",
+      "evidence": {
+        "value": "MD7781Pkdon",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R06",
+      "category": "Mandatory information",
+      "title": "Manufacturing date",
+      "status": "REVIEW",
+      "message": "not detected - may not have been read by OCR, verify on the artwork",
+      "kind": "not_detected",
+      "evidence": {},
+      "explanation": "Manufacturing date was not found in the text that was read. This can be a reading problem (low resolution, small or stylised text, a sideways panel) and not a missing item.",
+      "recommendation": "Check the artwork for manufacturing date. If it is there, upload a text-based PDF export or a higher-resolution image so it can be read.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R07",
+      "category": "Mandatory information",
+      "title": "Use-by / expiry date",
+      "status": "PASS",
+      "message": "Read: 05/2027",
+      "kind": "",
+      "evidence": {
+        "value": "05/2027",
+        "confidence": 0.99
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R08",
+      "category": "Mandatory information",
+      "title": "MRP",
+      "status": "PASS",
+      "message": "Read: 20.0",
+      "kind": "",
+      "evidence": {
+        "value": 20.0,
+        "confidence": 0.99
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R09",
+      "category": "Mandatory information",
+      "title": "Net quantity (net weight)",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "200ml",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R10",
+      "category": "Mandatory information",
+      "title": "Customer care details",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "phone": "1800-555-0101",
+        "email": "hello@mangodelight.example"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R11",
+      "category": "Mandatory information",
+      "title": "Allergen declaration",
+      "status": "PASS",
+      "message": "Declaration read: ALLERGENINFORMATION:None",
+      "kind": "",
+      "evidence": {
+        "value": [],
+        "wording": "ALLERGENINFORMATION:None"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C02",
+      "category": "Nutrition checks",
+      "title": "Nutrition values are internally consistent",
+      "status": "PASS",
+      "message": "energy matches macros (estimated 58.5 kcal vs printed 58)",
+      "kind": "",
+      "evidence": {
+        "energy_matches_macros": true,
+        "energy_estimated_kcal": 58.5,
+        "sugars_le_carbohydrate": true,
+        "added_le_total_sugars": true,
+        "sat_plus_trans_le_total_fat": true
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C07",
+      "category": "Marketing claims",
+      "title": "\"No preservatives\" claim",
+      "status": "REVIEW",
+      "message": "ingredients include: Preservative (211)",
+      "kind": "",
+      "evidence": {
+        "ingredients": [
+          "Preservative (211)"
+        ]
+      },
+      "explanation": "\"No preservatives\" claim could not be confirmed on the artwork (ingredients include: Preservative (211)).",
+      "recommendation": "Make sure \"No preservatives\" claim appears on the artwork and is legible.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "C05",
+      "category": "Allergens",
+      "title": "Declared allergens match ingredients",
+      "status": "PASS",
+      "message": "no common allergens found in ingredients",
+      "kind": "",
+      "evidence": {
+        "in_ingredients": [],
+        "declared": []
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    }
+  ],
+  "claims": [
+    {
+      "claim": "no_preservatives",
+      "confidence": 0.99,
+      "source": "front"
+    }
+  ],
+  "nutrition": {
+    "energy": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "58.0"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "per_100ml": 58.0
+    },
+    "protein": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "0.2"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "per_100ml": 0.2
+    },
+    "carbohydrate": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "14.2"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 0.97,
+      "reliable": true,
+      "per_100ml": 14.2
+    },
+    "total_sugars": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "13.9"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 0.99,
+      "reliable": true,
+      "per_100ml": 13.9
+    },
+    "added_sugars": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "10.0"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "per_100ml": 10.0
+    },
+    "total_fat": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "0.1"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "confirmed_grams_per_100g": false,
+      "per_100ml": 0.1
+    },
+    "saturated_fat": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "0.0"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "per_100ml": 0.0
+    },
+    "trans_fat": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "0.0"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "per_100ml": 0.0
+    },
+    "cholesterol": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "0"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 0.98,
+      "reliable": true,
+      "per_100ml": 0.0
+    },
+    "sodium": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100ml",
+      "printed": {
+        "per_100ml": "12"
+      },
+      "columns": [
+        "per_100ml"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "per_100ml": 12.0
+    }
+  },
+  "nutrition_columns": {
+    "per_100ml": "Per 100 ml"
+  },
+  "notes": [
+    "Input was read by OCR: fields reported as 'not detected' may exist on the artwork but were not read.",
+    "Automated checks only - not a legal or regulatory approval."
+  ],
+  "coverage": {
+    "read": 10.0,
+    "total": 11,
+    "missing": [
+      "manufacturing date"
+    ]
+  },
+  "seconds": 3.598,
+  "input_sha256": {
+    "B_juice_img.pdf": "f87b82e3c0144e6c28358be08c343b25d396e983423310f7ec79b220785055c1"
+  }
+}

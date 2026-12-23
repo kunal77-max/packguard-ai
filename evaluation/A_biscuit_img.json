@@ -1,0 +1,491 @@
+{
+  "id": "A_biscuit_img",
+  "fields": {
+    "product_name": {
+      "value": "CRUNCHY OAT COOKIES",
+      "confidence": 0.99,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "ingredients": {
+      "value": [
+        "Wheat Flour (48\u00b0 Raising Agents (500(ii)",
+        "503(ii))",
+        "S: Raising Agents (500(ii)",
+        "503(i))",
+        "Salt",
+        "Soy Lecithin (322)"
+      ],
+      "confidence": 0.94,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "allergen_declaration": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "fssai_numbers": {
+      "value": [
+        "10020022000456"
+      ],
+      "confidence": 0.98,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "batch_number": {
+      "value": "B2611A",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mfd": {
+      "value": "12/10/2026",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "use_by": {
+      "value": "9 months (best-before statement)",
+      "confidence": 0.97,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mrp": {
+      "value": 30.0,
+      "confidence": 0.96,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "net_quantity": {
+      "value": "75g",
+      "confidence": 0.97,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_phone": {
+      "value": "1800-123-4567",
+      "confidence": 0.98,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_email": {
+      "value": "care@cookiesco.example",
+      "confidence": 0.98,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    }
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "source": "ocr_fallback",
+      "text": "CRUNCHY OAT COOKIES\nBaked with real oats & jaggery\nNOPALMOIL"
+    },
+    {
+      "page": 2,
+      "source": "ocr_fallback",
+      "text": "Ingredients: Wheat Flour (48\u00b0 Raising Agents (500(ii), 503(ii)), S:\nRaising Agents (500(ii), 503(i)), Salt, Soy Lecithin (322).\nNUTRITIONINFORMATION\nNutrient\nPer 100 g\nEnergy (kcal)\n476.0\nProtein (g)\n7.2\nCarbohydrate (g)\n68.0\nTotal Sugars (g)\n22.0\nAdded Sugars (g)\n14.0\nTotal Fat (g)\n19.0\nSaturated Fat (g)\n8.5\nTrans Fat (g)\n0.0\nCholesterol (mg)\n12\nSodium (mg)\n310\nNet Content: 75 g\nBatchNo:B2611AMFD:12/10/2026\nBest before 9 months from the date of packaging\nMRP Rs.30.00 (inclusive of all taxes)\nFSSAILic.No.10020022000456\nCustomercare:1800-123-4567|care@cookiesco.example\nMarketedby:CookiesCoPvtLtd,Pune411001"
+    }
+  ],
+  "overall": "NEEDS REVIEW",
+  "counts": {
+    "PASS": 12,
+    "FLAG": 0,
+    "REVIEW": 2
+  },
+  "from_ocr": true,
+  "files": [
+    "A_biscuit_img.pdf"
+  ],
+  "product_name": "CRUNCHY OAT COOKIES",
+  "findings": [
+    {
+      "rule_id": "R01",
+      "category": "Mandatory information",
+      "title": "Product name",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "CRUNCHY OAT COOKIES",
+        "confidence": 0.99
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R02",
+      "category": "Mandatory information",
+      "title": "Ingredients",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "Wheat Flour (48\u00b0 Raising Agents (500(ii)",
+          "503(ii))",
+          "S: Raising Agents (500(ii)",
+          "503(i))",
+          "Salt",
+          "Soy Lecithin (322)"
+        ],
+        "confidence": 0.94
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R03",
+      "category": "Mandatory information",
+      "title": "Nutrition information",
+      "status": "PASS",
+      "message": "Applicable nutrient amounts are present.",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R04",
+      "category": "Mandatory information",
+      "title": "FSSAI licence number",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "10020022000456"
+        ],
+        "confidence": 0.98
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R05",
+      "category": "Mandatory information",
+      "title": "Batch number",
+      "status": "PASS",
+      "message": "Read: B2611A",
+      "kind": "",
+      "evidence": {
+        "value": "B2611A",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R06",
+      "category": "Mandatory information",
+      "title": "Manufacturing date",
+      "status": "PASS",
+      "message": "Read: 12/10/2026",
+      "kind": "",
+      "evidence": {
+        "value": "12/10/2026",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R07",
+      "category": "Mandatory information",
+      "title": "Use-by / expiry date",
+      "status": "PASS",
+      "message": "Read: 9 months (best-before statement)",
+      "kind": "",
+      "evidence": {
+        "value": "9 months (best-before statement)",
+        "confidence": 0.97
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R08",
+      "category": "Mandatory information",
+      "title": "MRP",
+      "status": "PASS",
+      "message": "Read: 30.0",
+      "kind": "",
+      "evidence": {
+        "value": 30.0,
+        "confidence": 0.96
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R09",
+      "category": "Mandatory information",
+      "title": "Net quantity (net weight)",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "75g",
+        "confidence": 0.97
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R10",
+      "category": "Mandatory information",
+      "title": "Customer care details",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "phone": "1800-123-4567",
+        "email": "care@cookiesco.example"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R11",
+      "category": "Mandatory information",
+      "title": "Allergen declaration",
+      "status": "REVIEW",
+      "message": "not detected - may not have been read by OCR, verify on the artwork",
+      "kind": "not_detected",
+      "evidence": {},
+      "explanation": "Allergen declaration was not found in the text that was read. This can be a reading problem (low resolution, small or stylised text, a sideways panel) and not a missing item.",
+      "recommendation": "Check the artwork for allergen declaration. If it is there, upload a text-based PDF export or a higher-resolution image so it can be read.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "C02",
+      "category": "Nutrition checks",
+      "title": "Nutrition values are internally consistent",
+      "status": "PASS",
+      "message": "energy matches macros (estimated 471.8 kcal vs printed 476)",
+      "kind": "",
+      "evidence": {
+        "energy_matches_macros": true,
+        "energy_estimated_kcal": 471.8,
+        "sugars_le_carbohydrate": true,
+        "added_le_total_sugars": true,
+        "sat_plus_trans_le_total_fat": true
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C06",
+      "category": "Marketing claims",
+      "title": "\"No palm oil\" claim",
+      "status": "PASS",
+      "message": "no conflicting ingredient found in the ingredient list",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C05",
+      "category": "Allergens",
+      "title": "Declared allergens match ingredients",
+      "status": "REVIEW",
+      "message": "ingredients contain soy, wheat but no allergen declaration was read (it may not have been read by OCR: verify on the artwork)",
+      "kind": "",
+      "evidence": {
+        "in_ingredients": [
+          "soy",
+          "wheat"
+        ],
+        "declared": []
+      },
+      "explanation": "Ingredients contain soy, wheat but no allergen declaration was read (it may not have been read by OCR: verify on the artwork).",
+      "recommendation": "Confirm the ingredient list is complete and legible, then re-run the check.",
+      "explanation_source": "template"
+    }
+  ],
+  "claims": [
+    {
+      "claim": "no_palm_oil",
+      "confidence": 1.0,
+      "source": "front"
+    }
+  ],
+  "nutrition": {
+    "energy": {
+      "per_100g": 476.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "476.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "protein": {
+      "per_100g": 7.2,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "7.2"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "carbohydrate": {
+      "per_100g": 68.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "68.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 0.98,
+      "reliable": true
+    },
+    "total_sugars": {
+      "per_100g": 22.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "22.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 0.98,
+      "reliable": true
+    },
+    "added_sugars": {
+      "per_100g": 14.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "14.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 0.94,
+      "reliable": true
+    },
+    "total_fat": {
+      "per_100g": 19.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "19.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 0.97,
+      "reliable": true,
+      "confirmed_grams_per_100g": true
+    },
+    "saturated_fat": {
+      "per_100g": 8.5,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "8.5"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 0.99,
+      "reliable": true
+    },
+    "trans_fat": {
+      "per_100g": 0.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 0.97,
+      "reliable": true
+    },
+    "cholesterol": {
+      "per_100g": 12.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "12"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "sodium": {
+      "per_100g": 310.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "310"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    }
+  },
+  "nutrition_columns": {
+    "per_100g": "Per 100 g"
+  },
+  "notes": [
+    "Page 2 of A_biscuit_img.pdf: re-read small-print declarations using local English OCR.",
+    "Input was read by OCR: fields reported as 'not detected' may exist on the artwork but were not read.",
+    "Automated checks only - not a legal or regulatory approval."
+  ],
+  "coverage": {
+    "read": 10.0,
+    "total": 11,
+    "missing": [
+      "allergen declaration"
+    ]
+  },
+  "seconds": 4.394,
+  "input_sha256": {
+    "A_biscuit_img.pdf": "47e3b9d3fd9e8fbbc6e85423b4f05f662700242b733cf36b89fabde6efe5b456"
+  }
+}

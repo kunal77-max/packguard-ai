@@ -1,0 +1,502 @@
+{
+  "id": "C_dark",
+  "fields": {
+    "product_name": {
+      "value": "CHOCO NUT BAR",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "ingredients": {
+      "value": [
+        "Sugar",
+        "Cocoa Butter",
+        "Peanuts (20%)",
+        "Milk Solids",
+        "Cocoa Mass",
+        "Emulsifier (32"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "allergen_declaration": {
+      "value": [
+        "milk",
+        "peanut"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": true,
+      "wording": "ALLERGEN INFORMATION: Contains peanuts and milk.",
+      "precautionary": false,
+      "direct": [
+        "milk",
+        "peanut"
+      ]
+    },
+    "fssai_numbers": {
+      "value": [
+        "10019022001777"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "batch_number": {
+      "value": "CN9902",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mfd": {
+      "value": "01/11/2026",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "use_by": {
+      "value": "01/05/2027",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mrp": {
+      "value": 25.0,
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "net_quantity": {
+      "value": "40g",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_phone": {
+      "value": "1800-777-1212",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_email": {
+      "value": "info@chocobar.example",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    }
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "source": "text_layer",
+      "text": "CHOCO NUT BAR\nRich & indulgent"
+    },
+    {
+      "page": 2,
+      "source": "text_layer",
+      "text": "INGREDIENTS: Sugar, Cocoa Butter, Peanuts (20%), Milk Solids, Cocoa Mass, Emulsifier (32\nALLERGEN INFORMATION: Contains peanuts and milk.\nNUTRITION INFORMATION\nNutrient          Per 100 g\nEnergy (kcal)             545.0\nProtein (g)               9.0\nCarbohydrate (g)          55.0\nTotal Sugars (g)          41.0\nAdded Sugars (g)          38.0\nTotal Fat (g)             31.0\nSaturated Fat (g)         15.0\nTrans Fat (g)             0.0\nCholesterol (mg)          8\nSodium (mg)               90\nNet Weight: 40 g\nBatch No: CN9902   MFD: 01/11/2026   Use by: 01/05/2027\nMRP Rs. 25.00\nFSSAI Lic. No. 10019022001777\nCustomer care: 1800-777-1212 | info@chocobar.example"
+    }
+  ],
+  "overall": "NO ISSUES DETECTED",
+  "counts": {
+    "PASS": 14,
+    "FLAG": 0,
+    "REVIEW": 0
+  },
+  "from_ocr": false,
+  "files": [
+    "C_dark.pdf"
+  ],
+  "product_name": "CHOCO NUT BAR",
+  "findings": [
+    {
+      "rule_id": "R01",
+      "category": "Mandatory information",
+      "title": "Product name",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "CHOCO NUT BAR",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R02",
+      "category": "Mandatory information",
+      "title": "Ingredients",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "Sugar",
+          "Cocoa Butter",
+          "Peanuts (20%)",
+          "Milk Solids",
+          "Cocoa Mass",
+          "Emulsifier (32"
+        ],
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R03",
+      "category": "Mandatory information",
+      "title": "Nutrition information",
+      "status": "PASS",
+      "message": "Applicable nutrient amounts are present.",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R04",
+      "category": "Mandatory information",
+      "title": "FSSAI licence number",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "10019022001777"
+        ],
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R05",
+      "category": "Mandatory information",
+      "title": "Batch number",
+      "status": "PASS",
+      "message": "Read: CN9902",
+      "kind": "",
+      "evidence": {
+        "value": "CN9902",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R06",
+      "category": "Mandatory information",
+      "title": "Manufacturing date",
+      "status": "PASS",
+      "message": "Read: 01/11/2026",
+      "kind": "",
+      "evidence": {
+        "value": "01/11/2026",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R07",
+      "category": "Mandatory information",
+      "title": "Use-by / expiry date",
+      "status": "PASS",
+      "message": "Read: 01/05/2027",
+      "kind": "",
+      "evidence": {
+        "value": "01/05/2027",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R08",
+      "category": "Mandatory information",
+      "title": "MRP",
+      "status": "PASS",
+      "message": "Read: 25.0",
+      "kind": "",
+      "evidence": {
+        "value": 25.0,
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R09",
+      "category": "Mandatory information",
+      "title": "Net quantity (net weight)",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "40g",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R10",
+      "category": "Mandatory information",
+      "title": "Customer care details",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "phone": "1800-777-1212",
+        "email": "info@chocobar.example"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R11",
+      "category": "Mandatory information",
+      "title": "Allergen declaration",
+      "status": "PASS",
+      "message": "Declaration read: ALLERGEN INFORMATION: Contains peanuts and milk.",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "milk",
+          "peanut"
+        ],
+        "wording": "ALLERGEN INFORMATION: Contains peanuts and milk."
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C01",
+      "category": "Date checks",
+      "title": "Use-by date is after manufacturing date",
+      "status": "PASS",
+      "message": "01/11/2026 -> 01/05/2027 (181 days shelf life)",
+      "kind": "",
+      "evidence": {
+        "mfd": "01/11/2026",
+        "use_by": "01/05/2027"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C02",
+      "category": "Nutrition checks",
+      "title": "Nutrition values are internally consistent",
+      "status": "PASS",
+      "message": "energy matches macros (estimated 535.0 kcal vs printed 545)",
+      "kind": "",
+      "evidence": {
+        "energy_matches_macros": true,
+        "energy_estimated_kcal": 535.0,
+        "sugars_le_carbohydrate": true,
+        "added_le_total_sugars": true,
+        "sat_plus_trans_le_total_fat": true
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C05",
+      "category": "Allergens",
+      "title": "Declared allergens match ingredients",
+      "status": "PASS",
+      "message": "declaration covers: milk, peanut",
+      "kind": "",
+      "evidence": {
+        "in_ingredients": [
+          "milk",
+          "peanut"
+        ],
+        "declared": [
+          "milk",
+          "peanut"
+        ]
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    }
+  ],
+  "claims": [],
+  "nutrition": {
+    "energy": {
+      "per_100g": 545.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "545.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "protein": {
+      "per_100g": 9.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "9.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "carbohydrate": {
+      "per_100g": 55.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "55.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "total_sugars": {
+      "per_100g": 41.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "41.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "added_sugars": {
+      "per_100g": 38.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "38.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "total_fat": {
+      "per_100g": 31.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "31.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "confirmed_grams_per_100g": true
+    },
+    "saturated_fat": {
+      "per_100g": 15.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "15.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "trans_fat": {
+      "per_100g": 0.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "cholesterol": {
+      "per_100g": 8.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "8"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "sodium": {
+      "per_100g": 90.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "90"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    }
+  },
+  "nutrition_columns": {
+    "per_100g": "Per 100 g"
+  },
+  "notes": [
+    "Automated checks only - not a legal or regulatory approval."
+  ],
+  "coverage": {
+    "read": 11.0,
+    "total": 11,
+    "missing": []
+  },
+  "seconds": 0.016,
+  "input_sha256": {
+    "C_dark.pdf": "cf58b3df680bac8e7c0274657989f0bd7a9881403a35ef5b4e0b2473e83e17ad"
+  }
+}

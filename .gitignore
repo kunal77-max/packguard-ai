@@ -1,0 +1,38 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Testing and temporary files
+.pytest_cache/
+.ui-test-tmp/
+.coverage
+htmlcov/
+debug_out/
+tmp/
+temp/
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated reports
+report_*.pdf
+
+browser-check.txt
+evaluation.log
+test-results.txt

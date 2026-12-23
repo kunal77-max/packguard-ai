@@ -1,0 +1,543 @@
+{
+  "id": "noice",
+  "fields": {
+    "product_name": {
+      "value": "DRYFRUIT DATE BITES",
+      "confidence": 0.94,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "ingredients": {
+      "value": [
+        "Dates572)",
+        "lmondsCashws",
+        "pistachios",
+        "Ghee",
+        "PumpkineedsRaisnsRice Crispy Balls",
+        "Cardomom Powder (Elochi)"
+      ],
+      "confidence": 0.83,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "allergen_declaration": {
+      "value": [
+        "milk",
+        "nuts"
+      ],
+      "confidence": 0.88,
+      "reliable": true,
+      "found": true,
+      "label_seen": true,
+      "wording": "Allergen Declarotion: Contains Nuts E Milk Storoge Instructions:Storein cool,dry hygienic ploce.",
+      "precautionary": false,
+      "direct": [
+        "milk",
+        "nuts"
+      ]
+    },
+    "fssai_numbers": {
+      "value": [
+        "10016022005363",
+        "11222999000173"
+      ],
+      "confidence": 0.99,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "batch_number": {
+      "value": "CFK16G2601",
+      "confidence": 0.93,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mfd": {
+      "value": "16/07/2026",
+      "confidence": 0.96,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "use_by": {
+      "value": "15/11/2026",
+      "confidence": 0.94,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mrp": {
+      "value": 149.0,
+      "confidence": 0.91,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "net_quantity": {
+      "value": "606",
+      "confidence": 0.6,
+      "reliable": false,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_phone": {
+      "value": "080-45664999",
+      "confidence": 0.96,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_email": {
+      "value": "noice@scootsy.com",
+      "confidence": 0.98,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    }
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "source": "ocr_fallback",
+      "text": "NO\nPALM\nDRYFRUIT\nOIL\nDATE BITES\nLoadedwithAlmonds\nCashews,Pistachios8\nPumpkin Seeds\nnO!CE"
+    },
+    {
+      "page": 2,
+      "source": "ocr_fallback",
+      "text": "149.00\n161447\n23.43\nCFK16G2601\n6.29\n1.66\n15/11/2026\n0.0\n0.0\n39.11\nWHAT\n358.81\n16/07/2026\n52.49\nDRYFRUIT\n462\n10.31\n9.43\n0.0\nLic.No.10016022005363\n0.0\n606\n4.16\n0.0\nNETWEIGHT:\nLic.No.11222999000173\n3.23\n7.72\nCONTAINSNATURALLY OCCURRINGSUGARS\nNUTRIENTS\nemailtonoice@scootsy.com\nPER100g\nForcomplaints orfeedback\nhygienic ploce.\nMarketer'sAddress orCall 080-45664999\nCholesterol (mg)\nSodium(mg)\nDATE BITES\nRDA%IPER\nMFD:\ncontactthe Customer CareExecutiveat the\nsomething sweetwithout the gult\nProtein(g)\nScootsy Logistics Private Limited\nUSEBY.\nBATCHNO.\nCorbohydrote (g)\nMarketedBy.\nEnergy (kcol)\nMAHES\nCrispy Balls,Cardomom Powder (Elochi)\nTotal Sugors (g)\nTrons Fot (g)\nCondor Foods Private Limited,\n[inclusive ofolltoxes]\nMRP:\nBangoloreUrban,Karnataka-560103,ndia.\n(inclusive of oll tuxes)\nAdded Sugors Ig)\nfssai\nfssal\nAllergen Declarotion: Contains Nuts E Milk\nNaviMumbaiMuncipol Corperation VibhagA,Thane\nTotal Fot (g)\nUSPperg:\nfrom9AM to6PM(Weekdoyslordrop an\nManufuctured By:\nSaturated Fat (g)\nIT NOICE?\nStoroge Instructions:Storein cool,dry\nMaharashtro-400710.Indio.\nSERVEI\"\nNUTRITIONALINFORMATIONTApm Wohesi\nOTHER\npistachios,Ghee,PumpkineedsRaisnsRice\nNo.55,SYNo8-14.GroundFloor1JBlock.Embssy\nTechVillogeOutRingoadDevisnhll\nsoiculotedthebsisfoookclenegyforere\nIngredients:Dates572),lmondsCashws,\nSerngs PePock-5\nCtn Recmended Dietary Alowonc\uff09\nadut ger doy\nW20AMICndstAreeNviu\nPrSOE-B0\nmeestopack"
+    }
+  ],
+  "overall": "NEEDS REVIEW",
+  "counts": {
+    "PASS": 14,
+    "FLAG": 0,
+    "REVIEW": 1
+  },
+  "from_ocr": true,
+  "files": [
+    "noice_front.jpg",
+    "noice_back.jpg"
+  ],
+  "product_name": "DRYFRUIT DATE BITES",
+  "findings": [
+    {
+      "rule_id": "R01",
+      "category": "Mandatory information",
+      "title": "Product name",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "DRYFRUIT DATE BITES",
+        "confidence": 0.94
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R02",
+      "category": "Mandatory information",
+      "title": "Ingredients",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "Dates572)",
+          "lmondsCashws",
+          "pistachios",
+          "Ghee",
+          "PumpkineedsRaisnsRice Crispy Balls",
+          "Cardomom Powder (Elochi)"
+        ],
+        "confidence": 0.83
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R03",
+      "category": "Mandatory information",
+      "title": "Nutrition information",
+      "status": "PASS",
+      "message": "Applicable nutrient amounts are present.",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R04",
+      "category": "Mandatory information",
+      "title": "FSSAI licence number",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "10016022005363",
+          "11222999000173"
+        ],
+        "confidence": 0.99
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R05",
+      "category": "Mandatory information",
+      "title": "Batch number",
+      "status": "PASS",
+      "message": "Read: CFK16G2601",
+      "kind": "",
+      "evidence": {
+        "value": "CFK16G2601",
+        "confidence": 0.93
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R06",
+      "category": "Mandatory information",
+      "title": "Manufacturing date",
+      "status": "PASS",
+      "message": "Read: 16/07/2026",
+      "kind": "",
+      "evidence": {
+        "value": "16/07/2026",
+        "confidence": 0.96
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R07",
+      "category": "Mandatory information",
+      "title": "Use-by / expiry date",
+      "status": "PASS",
+      "message": "Read: 15/11/2026",
+      "kind": "",
+      "evidence": {
+        "value": "15/11/2026",
+        "confidence": 0.94
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R08",
+      "category": "Mandatory information",
+      "title": "MRP",
+      "status": "PASS",
+      "message": "Read: 149.0",
+      "kind": "",
+      "evidence": {
+        "value": 149.0,
+        "confidence": 0.91
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R09",
+      "category": "Mandatory information",
+      "title": "Net quantity (net weight)",
+      "status": "REVIEW",
+      "message": "read with low confidence (0.6) - verify: 606",
+      "kind": "",
+      "evidence": {
+        "value": "606",
+        "confidence": 0.6
+      },
+      "explanation": "The text for net quantity (net weight) was detected but was hard to read (OCR confidence 0.6); it was read as: 606.",
+      "recommendation": "Check net quantity (net weight) on the artwork: it must be printed clearly and read exactly as intended.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R10",
+      "category": "Mandatory information",
+      "title": "Customer care details",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "phone": "080-45664999",
+        "email": "noice@scootsy.com"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R11",
+      "category": "Mandatory information",
+      "title": "Allergen declaration",
+      "status": "PASS",
+      "message": "Declaration read: Allergen Declarotion: Contains Nuts E Milk Storoge Instructions:Storein cool,dry hygienic ploce.",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "milk",
+          "nuts"
+        ],
+        "wording": "Allergen Declarotion: Contains Nuts E Milk Storoge Instructions:Storein cool,dry hygienic ploce."
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C01",
+      "category": "Date checks",
+      "title": "Use-by date is after manufacturing date",
+      "status": "PASS",
+      "message": "16/07/2026 -> 15/11/2026 (122 days shelf life)",
+      "kind": "",
+      "evidence": {
+        "mfd": "16/07/2026",
+        "use_by": "15/11/2026"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C02",
+      "category": "Nutrition checks",
+      "title": "Nutrition values are internally consistent",
+      "status": "PASS",
+      "message": "energy matches macros (estimated 462.1 kcal vs printed 462)",
+      "kind": "",
+      "evidence": {
+        "energy_matches_macros": true,
+        "energy_estimated_kcal": 462.1,
+        "sugars_le_carbohydrate": true,
+        "added_le_total_sugars": true,
+        "sat_plus_trans_le_total_fat": true
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C06",
+      "category": "Marketing claims",
+      "title": "\"No palm oil\" claim",
+      "status": "PASS",
+      "message": "no conflicting ingredient found in the ingredient list",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C05",
+      "category": "Allergens",
+      "title": "Declared allergens match ingredients",
+      "status": "PASS",
+      "message": "declaration covers: milk, nuts",
+      "kind": "",
+      "evidence": {
+        "in_ingredients": [
+          "milk",
+          "nuts"
+        ],
+        "declared": [
+          "milk",
+          "nuts"
+        ]
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    }
+  ],
+  "claims": [
+    {
+      "claim": "no_palm_oil",
+      "confidence": 0.94,
+      "source": "front"
+    }
+  ],
+  "nutrition": {
+    "cholesterol": {
+      "per_100g": 0.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.96,
+      "reliable": true
+    },
+    "sodium": {
+      "per_100g": 358.81,
+      "rda_pct": 3.23,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "358.81",
+        "rda_pct": "3.23"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.96,
+      "reliable": true
+    },
+    "protein": {
+      "per_100g": 10.31,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "10.31"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.95,
+      "reliable": true
+    },
+    "carbohydrate": {
+      "per_100g": 52.49,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "52.49"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.93,
+      "reliable": true
+    },
+    "energy": {
+      "per_100g": 462.0,
+      "rda_pct": 4.16,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "462",
+        "rda_pct": "4.16"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.93,
+      "reliable": true
+    },
+    "total_sugars": {
+      "per_100g": 39.11,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "39.11"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.92,
+      "reliable": true
+    },
+    "trans_fat": {
+      "per_100g": 0.0,
+      "rda_pct": 0.0,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0",
+        "rda_pct": "0.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.92,
+      "reliable": true
+    },
+    "added_sugars": {
+      "per_100g": 0.0,
+      "rda_pct": 0.0,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0",
+        "rda_pct": "0.0"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.91,
+      "reliable": true
+    },
+    "total_fat": {
+      "per_100g": 23.43,
+      "rda_pct": 6.29,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "23.43",
+        "rda_pct": "6.29"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.9,
+      "reliable": true,
+      "confirmed_grams_per_100g": true
+    },
+    "saturated_fat": {
+      "per_100g": 9.43,
+      "rda_pct": 7.72,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "9.43",
+        "rda_pct": "7.72"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct"
+      ],
+      "confidence": 0.88,
+      "reliable": true
+    }
+  },
+  "nutrition_columns": {
+    "per_100g": "Per 100 g",
+    "rda_pct": "RDA % per serving"
+  },
+  "notes": [
+    "noice_back.jpg read poorly (69% of expected fields), so extra OCR passes were run: zoomed tiles (69% -> 95%) - reached the target.",
+    "Input was read by OCR: fields reported as 'not detected' may exist on the artwork but were not read.",
+    "Automated checks only - not a legal or regulatory approval."
+  ],
+  "coverage": {
+    "read": 10.5,
+    "total": 11,
+    "missing": []
+  },
+  "seconds": 11.641,
+  "input_sha256": {
+    "noice_front.jpg": "d5a655e7fd7a4f2080d4ebdf03b942eda76b50a4c11ed7bcbe772792b0abc5cf",
+    "noice_back.jpg": "fe8527f02592b96e5f5e983a96fc8720bbfcf4392226f7fd47ab206816db850a"
+  }
+}

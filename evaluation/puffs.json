@@ -1,0 +1,613 @@
+{
+  "id": "puffs",
+  "fields": {
+    "product_name": {
+      "value": "PROTEIN PUFFS TANGY",
+      "confidence": 0.98,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "ingredients": {
+      "value": [
+        "fice",
+        "Sorghum",
+        "Pea Protein Concentrate (20%)",
+        "Hefined sunflower Oil",
+        "Tomato Powder (1.3%)",
+        "Onion Powder",
+        "Cinnamon Powder",
+        "Gartic powder",
+        "Clove Powder",
+        "Acidity Regulator (INS330, INS296)",
+        "Flavour Enhancer (INS627, INSO31)",
+        "Natural Colouring Substances (160c)",
+        "Anticaking Agent (INS9A1_ (iit), INS551))"
+      ],
+      "confidence": 0.7,
+      "reliable": false,
+      "found": true,
+      "label_seen": false
+    },
+    "allergen_declaration": {
+      "value": [
+        "celery",
+        "mustard",
+        "nuts",
+        "peanut",
+        "soy",
+        "wheat"
+      ],
+      "confidence": 0.82,
+      "reliable": true,
+      "found": true,
+      "label_seen": true,
+      "wording": "ALLERGEN INFORMATION: This product is processed In a facility that also processes Wheat, Peanut, Soybean, Mustard, Celery, Nuts and Dry Fruits |",
+      "precautionary": true,
+      "direct": []
+    },
+    "fssai_numbers": {
+      "value": [
+        "11525996001010"
+      ],
+      "confidence": 0.97,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "batch_number": {
+      "value": "01TT181",
+      "confidence": 0.84,
+      "reliable": false,
+      "found": true,
+      "label_seen": true,
+      "reason": "Verify the characters in the stamp; the value is uncertain."
+    },
+    "mfd": {
+      "value": "18/06/26",
+      "confidence": 0.93,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "use_by": {
+      "value": "17/12/26",
+      "confidence": 0.99,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mrp": {
+      "value": "401",
+      "confidence": 0.85,
+      "reliable": false,
+      "found": true,
+      "label_seen": true,
+      "reason": "The full panel read '401' and a closer read gave '40/'. Check the stamp."
+    },
+    "net_quantity": {
+      "value": "40g",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_phone": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "customer_care_email": {
+      "value": "info@svvadpro.in",
+      "confidence": 0.95,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    }
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "source": "ocr_fallback",
+      "text": "SVVAD\nPRO\nCLEANI BAIANCFDIFVERYDAY\nPROTEIN\nPROT\nPUFFS\nTANGY\nTOMATO\n20g\nPer\n100g\nPULSES\nMADE WITH\nPROTEIN\nPROTEIN\nMILLETS\nSNACKS\nROASTED\nNet Quantity:\n40g\nllustration for representation purpose only.\nPRODUCTOFINDIA"
+    },
+    {
+      "page": 2,
+      "source": "ocr_fallback",
+      "text": "Ingredients: fice, Sorghum, Pea Protein Concentrate (20%), Hefined sunflower Oil, Tomato Powder (1.3%), Onion Powder, Cinnamon Powder, Gartic powder, Clove Powder, Acidity Regulator (INS330, INS296), Flavour Enhancer (INS627, INSO31), Natural Colouring Substances (160c), Anticaking Agent (INS9A1_ (iit), INS551))\nALLERGEN INFORMATION: This product is processed In a facility that also processes Wheat, Peanut, Soybean, Mustard, Celery, Nuts and Dry Fruits |\nSMALL\n(D,INS551))\nPUFF\nContainsAdded Flavour NaturalGNaturelenticalFlavouring Substances\nBIG\nNUTRITIONAL INFORMATION (Approx.Values)\nServing Size: 20g\nNo.of Servings:2\nPer\n*%RDA\nAmount\nPOWER\nServe\nPerServe\nper100g\nEnergy (kcal)\n87.01\n4.35\n435.07\nProtein(g)\n4.08\n6.80\n20.4\nTotal Carbohydrate(g)\n68.59\n13.72\nGood food shouldn'tbe complicated.\nTotal Sugar(g)\n5.93\n1.19\nAdded Sugar (g)\nWe believe in ingredients you can\n0.50\n0.10\n0.20\nDietary Fibre(g)\npronounce and nutrition you can feel. Our\n4.68\n0.94\n2.35\nTotal Fat(g)\nProtein Puffs are crafted with simple,\n8.79\n1.76\n2.63\nhonest ingredients to give you energy\nSaturated Fat(g)\n1.65\n0.33\n1.5\nwithout the crash.No fillers,no nonsense.\nMonounsaturated\n3.50\nfat(g)\n0.70\nJust a light,airy,nutritious snackthatke\nPolyunsaturated\nyou going from your morning meeting to\n7.30\nfat(g)\n1.46\nyour evening yoga class.\nTransFat(g)\n<0.10\nSodium(mg)\n671\n134.2\n6.71\n*The%RDAiscalculated on thebasisof 2o00Kcal\nenergymoderateadult.\nMarketed By:\nSVVADPROFOODSPVTLTD\nWO GLUTEN\nNO SOYA\n413,PrideSiliconPlaza,SB Road,Pune-411016\nissai\nNO\nNO\nLICNo.:11525996001010\nTRANS FAT\nMSG\nFor anyFeedback/ Complaintwrite (Indicating Batch no.\nand ManufacturingDate) to Marketed by address or call our\nROASTED NOT FRIED\nConsumerCare:+919028490736\nEmail us at info@svvadpro.in\nNet Quantity:\n40g\nWebsite:www.svvadpro.in\nBatch No.:\nMFG Date:\n01TT181\nEXP Date\n18/06/26\n8908029615170\n17/12/26\nM.R.P. \u5929.\n401\n(Incl.of All Taxes)\n1.00\nUSP \u5929/g\nFor Marketer and Manufacturer details, scan the\nBarcode using the Smart Consumer App and refer to\nStorage Instruction:\nthe firsttwo digitsof the Lot/Batch No.printed on the\npack,"
+    }
+  ],
+  "overall": "NEEDS REVIEW",
+  "counts": {
+    "PASS": 8,
+    "FLAG": 0,
+    "REVIEW": 6
+  },
+  "from_ocr": true,
+  "files": [
+    "puffs_front.jpeg",
+    "puffs_back.jpeg"
+  ],
+  "product_name": "PROTEIN PUFFS TANGY",
+  "findings": [
+    {
+      "rule_id": "R01",
+      "category": "Mandatory information",
+      "title": "Product name",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "PROTEIN PUFFS TANGY",
+        "confidence": 0.98
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R02",
+      "category": "Mandatory information",
+      "title": "Ingredients",
+      "status": "REVIEW",
+      "message": "read with low confidence (0.7) - verify: ['fice', 'Sorghum', 'Pea Protein Concentrate (20%)', 'Hefined sunflower Oil', 'Tomato Powder (1.3%)', 'Onion Powder', 'Cinnamon Powder', 'Gartic powder', 'Clove Powder', 'Acidity Regulator (INS330, INS296)', 'Flavour Enhancer (INS627, INSO31)', 'Natural Colouring Substances (160c)', 'Anticaking Agent (INS9A1_ (iit), INS551))']",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "fice",
+          "Sorghum",
+          "Pea Protein Concentrate (20%)",
+          "Hefined sunflower Oil",
+          "Tomato Powder (1.3%)",
+          "Onion Powder",
+          "Cinnamon Powder",
+          "Gartic powder",
+          "Clove Powder",
+          "Acidity Regulator (INS330, INS296)",
+          "Flavour Enhancer (INS627, INSO31)",
+          "Natural Colouring Substances (160c)",
+          "Anticaking Agent (INS9A1_ (iit), INS551))"
+        ],
+        "confidence": 0.7
+      },
+      "explanation": "The text for ingredients was detected but was hard to read (OCR confidence 0.7); it was read as: fice, Sorghum, Pea Protein Concentrate (20%), Hefined sunflower Oil, Tomato Powder (1.3%), Onion Powder, Cinnamon Powder, Gartic powder, Clove Powder, Acidity Regulator (INS330, INS296), Flavour Enhancer (INS627, INSO31), Natural Colouring Substances (160c), Anticaking Agent (INS9A1_ (iit), INS551)).",
+      "recommendation": "Check ingredients on the artwork: it must be printed clearly and read exactly as intended.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R03",
+      "category": "Mandatory information",
+      "title": "Nutrition information",
+      "status": "REVIEW",
+      "message": "To decide whether cholesterol must be declared, confirm whether the formulation contains fat of animal origin.",
+      "kind": "nutrition_scope",
+      "evidence": {
+        "conditional_rows": [
+          "cholesterol"
+        ]
+      },
+      "explanation": "To decide whether cholesterol must be declared, confirm whether the formulation contains fat of animal origin.",
+      "recommendation": "Check the product specification and record the applicable conditions.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R04",
+      "category": "Mandatory information",
+      "title": "FSSAI licence number",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "11525996001010"
+        ],
+        "confidence": 0.97
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R05",
+      "category": "Mandatory information",
+      "title": "Batch number",
+      "status": "REVIEW",
+      "message": "Verify the characters in the stamp; the value is uncertain. OCR candidate: 01TT181.",
+      "kind": "uncertain_stamp",
+      "evidence": {
+        "reading": "01TT181",
+        "confidence": 0.84
+      },
+      "explanation": "The printed label is present, but the stamp could not be verified.",
+      "recommendation": "Read the inkjet characters on the original or upload a sharp close-up of the complete box.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R06",
+      "category": "Mandatory information",
+      "title": "Manufacturing date",
+      "status": "PASS",
+      "message": "Read: 18/06/26",
+      "kind": "",
+      "evidence": {
+        "value": "18/06/26",
+        "confidence": 0.93
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R07",
+      "category": "Mandatory information",
+      "title": "Use-by / expiry date",
+      "status": "PASS",
+      "message": "Read: 17/12/26",
+      "kind": "",
+      "evidence": {
+        "value": "17/12/26",
+        "confidence": 0.99
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R08",
+      "category": "Mandatory information",
+      "title": "MRP",
+      "status": "REVIEW",
+      "message": "The full panel read '401' and a closer read gave '40/'. Check the stamp. OCR candidate: 401.",
+      "kind": "uncertain_stamp",
+      "evidence": {
+        "reading": "401",
+        "confidence": 0.85
+      },
+      "explanation": "The printed label is present, but the stamp could not be verified.",
+      "recommendation": "Read the inkjet characters on the original or upload a sharp close-up of the complete box.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R09",
+      "category": "Mandatory information",
+      "title": "Net quantity (net weight)",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "40g",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R10",
+      "category": "Mandatory information",
+      "title": "Customer care details",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "phone": null,
+        "email": "info@svvadpro.in"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R11",
+      "category": "Mandatory information",
+      "title": "Allergen declaration",
+      "status": "PASS",
+      "message": "Statement with cross-contact wording: ALLERGEN INFORMATION: This product is processed In a facility that also processes Wheat, Peanut, Soybean, Mustard, Celery, Nuts and Dry Fruits |",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "celery",
+          "mustard",
+          "nuts",
+          "peanut",
+          "soy",
+          "wheat"
+        ],
+        "wording": "ALLERGEN INFORMATION: This product is processed In a facility that also processes Wheat, Peanut, Soybean, Mustard, Celery, Nuts and Dry Fruits |"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C01",
+      "category": "Date checks",
+      "title": "Use-by date is after manufacturing date",
+      "status": "PASS",
+      "message": "18/06/26 -> 17/12/26 (182 days shelf life)",
+      "kind": "",
+      "evidence": {
+        "mfd": "18/06/26",
+        "use_by": "17/12/26"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C02",
+      "category": "Nutrition checks",
+      "title": "Nutrition values are internally consistent",
+      "status": "REVIEW",
+      "message": "Check the nutrition values: saturated, monounsaturated and polyunsaturated fat add to 12.45 g, above the listed total fat of 8.79 g",
+      "kind": "",
+      "evidence": {
+        "energy_matches_macros": true,
+        "energy_estimated_kcal": 435.1,
+        "sugars_le_carbohydrate": true,
+        "added_le_total_sugars": true,
+        "sat_plus_trans_le_total_fat": null,
+        "fat_components_sum_g": 12.45,
+        "fat_components_le_total": false
+      },
+      "explanation": "The nutrition values do not add up with each other, so a figure may be misread or wrong on the artwork. Detail: Check the nutrition values: saturated, monounsaturated and polyunsaturated fat add to 12.45 g, above the listed total fat of 8.79 g.",
+      "recommendation": "Re-check the nutrition table values against the source nutrition data.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "C05",
+      "category": "Allergens",
+      "title": "Declared allergens match ingredients",
+      "status": "REVIEW",
+      "message": "ingredient list not read reliably - cannot verify allergens against ingredients",
+      "kind": "not_detected",
+      "evidence": {
+        "declared": [
+          "nuts",
+          "peanut",
+          "soy",
+          "wheat"
+        ]
+      },
+      "explanation": "Ingredient list not read reliably - cannot verify allergens against ingredients.",
+      "recommendation": "Confirm the ingredient list is complete and legible, then re-run the check.",
+      "explanation_source": "template"
+    }
+  ],
+  "claims": [],
+  "nutrition": {
+    "energy": {
+      "per_100g": 435.07,
+      "rda_pct": 4.35,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "435.07",
+        "per_serve": "87.01",
+        "rda_pct": "4.35"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.96,
+      "reliable": true,
+      "per_serve": 87.01
+    },
+    "protein": {
+      "per_100g": 20.4,
+      "rda_pct": 6.8,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "20.4",
+        "per_serve": "4.08",
+        "rda_pct": "6.80"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.96,
+      "reliable": true,
+      "per_serve": 4.08
+    },
+    "carbohydrate": {
+      "per_100g": 68.59,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "68.59",
+        "per_serve": "13.72"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.94,
+      "reliable": true,
+      "per_serve": 13.72
+    },
+    "total_sugars": {
+      "per_100g": 5.93,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "5.93",
+        "per_serve": "1.19"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.97,
+      "reliable": true,
+      "per_serve": 1.19
+    },
+    "added_sugars": {
+      "per_100g": 0.5,
+      "rda_pct": 0.2,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.50",
+        "per_serve": "0.10",
+        "rda_pct": "0.20"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.93,
+      "reliable": true,
+      "per_serve": 0.1
+    },
+    "dietary_fibre": {
+      "per_100g": 4.68,
+      "rda_pct": 2.35,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "4.68",
+        "per_serve": "0.94",
+        "rda_pct": "2.35"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.96,
+      "reliable": true,
+      "per_serve": 0.94
+    },
+    "total_fat": {
+      "per_100g": 8.79,
+      "rda_pct": 2.63,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "8.79",
+        "per_serve": "1.76",
+        "rda_pct": "2.63"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.94,
+      "reliable": true,
+      "confirmed_grams_per_100g": true,
+      "per_serve": 1.76
+    },
+    "saturated_fat": {
+      "per_100g": 1.65,
+      "rda_pct": 1.5,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "1.65",
+        "per_serve": "0.33",
+        "rda_pct": "1.5"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.93,
+      "reliable": true,
+      "per_serve": 0.33
+    },
+    "monounsaturated_fat": {
+      "per_100g": 3.5,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "3.50",
+        "per_serve": "0.70"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.98,
+      "reliable": true,
+      "per_serve": 0.7
+    },
+    "polyunsaturated_fat": {
+      "per_100g": 7.3,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "7.30",
+        "per_serve": "1.46"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.99,
+      "reliable": true,
+      "per_serve": 1.46
+    },
+    "trans_fat": {
+      "per_100g": null,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "<0.10"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.9,
+      "reliable": true
+    },
+    "sodium": {
+      "per_100g": 671.0,
+      "rda_pct": 6.71,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "671",
+        "per_serve": "134.2",
+        "rda_pct": "6.71"
+      },
+      "columns": [
+        "per_100g",
+        "rda_pct",
+        "per_serve"
+      ],
+      "confidence": 0.97,
+      "reliable": true,
+      "per_serve": 134.2
+    }
+  },
+  "nutrition_columns": {
+    "per_100g": "Per 100 g",
+    "per_serve": "Per serving",
+    "rda_pct": "RDA % per serving"
+  },
+  "notes": [
+    "puffs_back.jpeg: re-read small-print declarations using local English OCR.",
+    "puffs_back.jpeg read poorly (69% of expected fields), so extra OCR passes were run: zoomed tiles (69% -> 69%), wide zoom for condensed type (69% -> 69%), rotated 90\u00b0 clockwise (69% -> 69%), rotated 90\u00b0 counter-clockwise (69% -> 69%) - still incomplete.",
+    "Input was read by OCR: fields reported as 'not detected' may exist on the artwork but were not read.",
+    "Automated checks only - not a legal or regulatory approval."
+  ],
+  "coverage": {
+    "read": 9.5,
+    "total": 11,
+    "missing": []
+  },
+  "seconds": 36.289,
+  "input_sha256": {
+    "puffs_front.jpeg": "4530e8f60e9a038e289ee257b603cd6622905cfefbcb77dea52ac5dd8aabce3b",
+    "puffs_back.jpeg": "c61338acf52ab532ae7ef63fddc7d1fad2754179fd1455d35ab09c4f88bf9e66"
+  }
+}

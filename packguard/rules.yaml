@@ -1,0 +1,80 @@
+# PackGuard AI - rule configuration
+#
+# IMPORTANT: this rule set is a starting point for an automated pre-print checklist.
+# It is NOT legal advice and NOT a regulatory decision. Before real use, have the
+# mandatory-information list and thresholds validated against the applicable labelling
+# regulations (e.g. FSSAI) by someone qualified.
+#
+# variable_data: true marks fields that are often applied at packing time (inkjet), so a printed label with no
+# value yet is reported as REVIEW ("normal if applied at packing") instead of a missing field.
+#
+# Each rule: id, type (a check implemented in rule_engine.py), enabled, plus parameters.
+# Add / remove / disable rules here without touching Python.
+#   status meaning:  PASS = ok | FLAG = required info missing | REVIEW = inconsistency or unreadable
+
+vocab:
+  # words that suggest added sugar in an ingredient list (matched inside normalised ingredient text)
+  added_sugar_words: [sugar, jaggery, honey, syrup, glucose, fructose, dextrose, maltose, molasses, sucrose, invert]
+  # allergen category -> ingredient words that imply it
+  allergens:
+    milk:    [milk, ghee, butter, cream, whey, casein, curd, paneer, cheese, lactose, khoa, mawa]
+    nuts:    [almond, cashew, pistachio, walnut, hazelnut, pecan, macadamia]
+    peanut:  [peanut, groundnut]
+    soy:     [soy, soya]
+    wheat:   [wheat, gluten, maida, atta, semolina, rava]
+    egg:     [egg]
+    fish:    [fish]
+    sesame:  [sesame, til]
+
+tolerances:
+  protein_claim_abs_g: 0.5      # claim vs table difference allowed (grams)
+  protein_claim_rel: 0.05       # ...or this fraction of the claimed value
+
+rules:
+  # ---- mandatory information (presence) ----
+  - {id: R01, type: presence, field: product_name,        title: Product name,            category: Mandatory information}
+  - {id: R02, type: presence, field: ingredients,         title: Ingredients,             category: Mandatory information}
+  - id: R03
+    type: nutrition_table_complete
+    title: Nutrition information
+    category: Mandatory information
+    # FSSAI Labelling and Display, reg. 5(3)(b)(ii), general prepacked food.
+    required: [energy, protein, carbohydrate, total_sugars, added_sugars, total_fat, sodium]
+    fat_threshold_percent: 0.5
+    above_fat_threshold: [saturated_fat, trans_fat]
+    above_threshold_with_animal_fat: [cholesterol]
+  - {id: R04, type: presence, field: fssai_numbers,       title: FSSAI licence number,    category: Mandatory information}
+  - {id: R05, type: presence, variable_data: true, field: batch_number,        title: Batch number,            category: Mandatory information}
+  - {id: R06, type: presence, variable_data: true, field: mfd,                 title: Manufacturing date,      category: Mandatory information}
+  - {id: R07, type: presence, variable_data: true, field: use_by,              title: Use-by / expiry date,    category: Mandatory information}
+  - {id: R08, type: presence, variable_data: true, field: mrp,                 title: MRP,                     category: Mandatory information}
+  - {id: R09, type: presence, field: net_quantity,        title: Net quantity (net weight),  category: Mandatory information}
+  - {id: R10, type: customer_care, title: Customer care details, category: Mandatory information}
+  - {id: R11, type: presence, field: allergen_declaration, title: Allergen declaration,   category: Mandatory information}
+
+  # ---- consistency checks ----
+  - {id: C01, type: date_order,         title: Use-by date is after manufacturing date, category: Date checks}
+  - {id: C02, type: nutrition_self_check, title: Nutrition values are internally consistent, category: Nutrition checks}
+  - {id: C09, type: serving_count, title: Servings per pack match net quantity, category: Nutrition checks}
+  - {id: C03, type: claim_protein,      title: Protein claim matches nutrition table,  category: Marketing claims}
+  - {id: C04, type: no_added_sugar,     title: '"No added sugar" claim',                category: Marketing claims}
+  - id: C06
+    type: claim_vs_ingredients
+    claim: no_palm_oil
+    title: '"No palm oil" claim'
+    category: Marketing claims
+    words: [palm]
+  - id: C07
+    type: claim_vs_ingredients
+    claim: no_preservatives
+    title: '"No preservatives" claim'
+    category: Marketing claims
+    words: [preservative, sorbate, benzoate, nitrite, nitrate, propionate, sulphite, sulfite, sorbic, benzoic]
+    patterns: ['(?:ins|e)2\d\d']          # INS / E-numbers in the 200-299 range are preservatives
+  - id: C08
+    type: claim_vs_ingredients
+    claim: gluten_free
+    title: '"Gluten free" claim'
+    category: Marketing claims
+    words: [wheat, barley, rye, gluten, maida, atta, semolina, rava]
+  - {id: C05, type: allergen_consistency, title: Declared allergens match ingredients, category: Allergens}

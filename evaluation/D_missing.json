@@ -1,0 +1,475 @@
+{
+  "id": "D_missing",
+  "fields": {
+    "product_name": {
+      "value": "SALTY CRISPS",
+      "confidence": 0.96,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "ingredients": {
+      "value": [
+        "Potato",
+        "Palm Oil",
+        "Salt",
+        "Spices",
+        "Milk Solids"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "allergen_declaration": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "fssai_numbers": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "batch_number": {
+      "value": "SC4410",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mfd": {
+      "value": "20/10/2026",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "use_by": {
+      "value": "20/04/2027",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "mrp": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "net_quantity": {
+      "value": "52g",
+      "confidence": 1.0,
+      "reliable": true,
+      "found": true,
+      "label_seen": false
+    },
+    "customer_care_phone": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    },
+    "customer_care_email": {
+      "value": null,
+      "confidence": 0.0,
+      "reliable": false,
+      "found": false,
+      "label_seen": false
+    }
+  },
+  "evidence": [
+    {
+      "page": 1,
+      "source": "ocr_fallback",
+      "text": "SALTY CRISPS"
+    },
+    {
+      "page": 2,
+      "source": "text_layer",
+      "text": "INGREDIENTS: Potato, Palm Oil, Salt, Spices, Milk Solids.\nNUTRITION INFORMATION\nNutrient          Per 100 g\nEnergy (kcal)             530.0\nProtein (g)               6.0\nCarbohydrate (g)          52.0\nTotal Sugars (g)          2.0\nAdded Sugars (g)          0.0\nTotal Fat (g)             33.0\nSaturated Fat (g)         14.0\nTrans Fat (g)             0.1\nCholesterol (mg)          0\nSodium (mg)               780\nNet Wt: 52 g\nBatch No: SC4410   MFD: 20/10/2026   Best before: 20/04/2027"
+    }
+  ],
+  "overall": "NEEDS REVIEW",
+  "counts": {
+    "PASS": 9,
+    "FLAG": 0,
+    "REVIEW": 5
+  },
+  "from_ocr": true,
+  "files": [
+    "D_missing.pdf"
+  ],
+  "product_name": "SALTY CRISPS",
+  "findings": [
+    {
+      "rule_id": "R01",
+      "category": "Mandatory information",
+      "title": "Product name",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "SALTY CRISPS",
+        "confidence": 0.96
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R02",
+      "category": "Mandatory information",
+      "title": "Ingredients",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": [
+          "Potato",
+          "Palm Oil",
+          "Salt",
+          "Spices",
+          "Milk Solids"
+        ],
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R03",
+      "category": "Mandatory information",
+      "title": "Nutrition information",
+      "status": "PASS",
+      "message": "Applicable nutrient amounts are present.",
+      "kind": "",
+      "evidence": {},
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R04",
+      "category": "Mandatory information",
+      "title": "FSSAI licence number",
+      "status": "REVIEW",
+      "message": "not detected - may not have been read by OCR, verify on the artwork",
+      "kind": "not_detected",
+      "evidence": {},
+      "explanation": "FSSAI licence number was not found in the text that was read. This can be a reading problem (low resolution, small or stylised text, a sideways panel) and not a missing item.",
+      "recommendation": "Check the artwork for FSSAI licence number. If it is there, upload a text-based PDF export or a higher-resolution image so it can be read.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R05",
+      "category": "Mandatory information",
+      "title": "Batch number",
+      "status": "PASS",
+      "message": "Read: SC4410",
+      "kind": "",
+      "evidence": {
+        "value": "SC4410",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R06",
+      "category": "Mandatory information",
+      "title": "Manufacturing date",
+      "status": "PASS",
+      "message": "Read: 20/10/2026",
+      "kind": "",
+      "evidence": {
+        "value": "20/10/2026",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R07",
+      "category": "Mandatory information",
+      "title": "Use-by / expiry date",
+      "status": "PASS",
+      "message": "Read: 20/04/2027",
+      "kind": "",
+      "evidence": {
+        "value": "20/04/2027",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R08",
+      "category": "Mandatory information",
+      "title": "MRP",
+      "status": "REVIEW",
+      "message": "not detected - may not have been read by OCR, verify on the artwork",
+      "kind": "not_detected",
+      "evidence": {},
+      "explanation": "MRP was not found in the text that was read. This can be a reading problem (low resolution, small or stylised text, a sideways panel) and not a missing item.",
+      "recommendation": "Check the artwork for MRP. If it is there, upload a text-based PDF export or a higher-resolution image so it can be read.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R09",
+      "category": "Mandatory information",
+      "title": "Net quantity (net weight)",
+      "status": "PASS",
+      "message": "present",
+      "kind": "",
+      "evidence": {
+        "value": "52g",
+        "confidence": 1.0
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "R10",
+      "category": "Mandatory information",
+      "title": "Customer care details",
+      "status": "REVIEW",
+      "message": "not detected - may not have been read by OCR, verify on the artwork",
+      "kind": "not_detected",
+      "evidence": {},
+      "explanation": "Customer care details was not found in the text that was read. This can be a reading problem (low resolution, small or stylised text, a sideways panel) and not a missing item.",
+      "recommendation": "Check the artwork for customer care details. If it is there, upload a text-based PDF export or a higher-resolution image so it can be read.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "R11",
+      "category": "Mandatory information",
+      "title": "Allergen declaration",
+      "status": "REVIEW",
+      "message": "not detected - may not have been read by OCR, verify on the artwork",
+      "kind": "not_detected",
+      "evidence": {},
+      "explanation": "Allergen declaration was not found in the text that was read. This can be a reading problem (low resolution, small or stylised text, a sideways panel) and not a missing item.",
+      "recommendation": "Check the artwork for allergen declaration. If it is there, upload a text-based PDF export or a higher-resolution image so it can be read.",
+      "explanation_source": "template"
+    },
+    {
+      "rule_id": "C01",
+      "category": "Date checks",
+      "title": "Use-by date is after manufacturing date",
+      "status": "PASS",
+      "message": "20/10/2026 -> 20/04/2027 (182 days shelf life)",
+      "kind": "",
+      "evidence": {
+        "mfd": "20/10/2026",
+        "use_by": "20/04/2027"
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C02",
+      "category": "Nutrition checks",
+      "title": "Nutrition values are internally consistent",
+      "status": "PASS",
+      "message": "energy matches macros (estimated 529.0 kcal vs printed 530)",
+      "kind": "",
+      "evidence": {
+        "energy_matches_macros": true,
+        "energy_estimated_kcal": 529.0,
+        "sugars_le_carbohydrate": true,
+        "added_le_total_sugars": true,
+        "sat_plus_trans_le_total_fat": true
+      },
+      "explanation": null,
+      "recommendation": null,
+      "explanation_source": null
+    },
+    {
+      "rule_id": "C05",
+      "category": "Allergens",
+      "title": "Declared allergens match ingredients",
+      "status": "REVIEW",
+      "message": "ingredients contain milk but no allergen declaration was read (it may not have been read by OCR: verify on the artwork)",
+      "kind": "",
+      "evidence": {
+        "in_ingredients": [
+          "milk"
+        ],
+        "declared": []
+      },
+      "explanation": "Ingredients contain milk but no allergen declaration was read (it may not have been read by OCR: verify on the artwork).",
+      "recommendation": "Confirm the ingredient list is complete and legible, then re-run the check.",
+      "explanation_source": "template"
+    }
+  ],
+  "claims": [],
+  "nutrition": {
+    "energy": {
+      "per_100g": 530.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "530.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "protein": {
+      "per_100g": 6.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "6.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "carbohydrate": {
+      "per_100g": 52.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "52.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "total_sugars": {
+      "per_100g": 2.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "2.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "added_sugars": {
+      "per_100g": 0.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "total_fat": {
+      "per_100g": 33.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "33.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true,
+      "confirmed_grams_per_100g": true
+    },
+    "saturated_fat": {
+      "per_100g": 14.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "14.0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "trans_fat": {
+      "per_100g": 0.1,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0.1"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "cholesterol": {
+      "per_100g": 0.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "0"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    },
+    "sodium": {
+      "per_100g": 780.0,
+      "rda_pct": null,
+      "amount_key": "per_100g",
+      "printed": {
+        "per_100g": "780"
+      },
+      "columns": [
+        "per_100g"
+      ],
+      "confidence": 1.0,
+      "reliable": true
+    }
+  },
+  "nutrition_columns": {
+    "per_100g": "Per 100 g"
+  },
+  "notes": [
+    "Page 1 of D_missing.pdf read poorly (64% of expected fields), so extra OCR passes were run: zoomed tiles (64% -> 64%), wide zoom for condensed type (64% -> 64%), rotated 90\u00b0 clockwise (64% -> 64%), rotated 90\u00b0 counter-clockwise (64% -> 64%) - still incomplete.",
+    "Input was read by OCR: fields reported as 'not detected' may exist on the artwork but were not read.",
+    "Automated checks only - not a legal or regulatory approval."
+  ],
+  "coverage": {
+    "read": 7.0,
+    "total": 11,
+    "missing": [
+      "FSSAI number",
+      "MRP",
+      "customer care",
+      "allergen declaration"
+    ]
+  },
+  "seconds": 8.808,
+  "input_sha256": {
+    "D_missing.pdf": "18a40bfc32b6f157a22ffc797112c636f57bb7eee0b478cef45250d9bc687ec2"
+  }
+}

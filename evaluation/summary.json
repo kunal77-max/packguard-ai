@@ -1,0 +1,182 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "versions": {
+    "rapidocr-onnxruntime": "1.4.4",
+    "onnxruntime": "1.32.0",
+    "fastapi": "0.141.1",
+    "pymupdf": "1.26.6"
+  },
+  "cases": [
+    {
+      "case": "A_biscuit",
+      "seconds": 0.126,
+      "overall": "NO ISSUES DETECTED",
+      "PASS": 14,
+      "FLAG": 0,
+      "REVIEW": 0,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 11.0,
+        "total": 11,
+        "missing": []
+      }
+    },
+    {
+      "case": "A_biscuit_img",
+      "seconds": 4.394,
+      "overall": "NEEDS REVIEW",
+      "PASS": 12,
+      "FLAG": 0,
+      "REVIEW": 2,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 10.0,
+        "total": 11,
+        "missing": [
+          "allergen declaration"
+        ]
+      }
+    },
+    {
+      "case": "B_juice",
+      "seconds": 0.016,
+      "overall": "NEEDS REVIEW",
+      "PASS": 14,
+      "FLAG": 0,
+      "REVIEW": 1,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 11.0,
+        "total": 11,
+        "missing": []
+      }
+    },
+    {
+      "case": "B_juice_img",
+      "seconds": 3.598,
+      "overall": "NEEDS REVIEW",
+      "PASS": 12,
+      "FLAG": 0,
+      "REVIEW": 2,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 10.0,
+        "total": 11,
+        "missing": [
+          "manufacturing date"
+        ]
+      }
+    },
+    {
+      "case": "C_dark",
+      "seconds": 0.016,
+      "overall": "NO ISSUES DETECTED",
+      "PASS": 14,
+      "FLAG": 0,
+      "REVIEW": 0,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 11.0,
+        "total": 11,
+        "missing": []
+      }
+    },
+    {
+      "case": "C_dark_img",
+      "seconds": 4.043,
+      "overall": "NEEDS REVIEW",
+      "PASS": 12,
+      "FLAG": 0,
+      "REVIEW": 1,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 10.5,
+        "total": 11,
+        "missing": []
+      }
+    },
+    {
+      "case": "D_missing",
+      "seconds": 8.808,
+      "overall": "NEEDS REVIEW",
+      "PASS": 9,
+      "FLAG": 0,
+      "REVIEW": 5,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 7.0,
+        "total": 11,
+        "missing": [
+          "FSSAI number",
+          "MRP",
+          "customer care",
+          "allergen declaration"
+        ]
+      }
+    },
+    {
+      "case": "D_missing_img",
+      "seconds": 16.848,
+      "overall": "NEEDS REVIEW",
+      "PASS": 9,
+      "FLAG": 0,
+      "REVIEW": 5,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 7.0,
+        "total": 11,
+        "missing": [
+          "FSSAI number",
+          "MRP",
+          "customer care",
+          "allergen declaration"
+        ]
+      }
+    },
+    {
+      "case": "powerfuel",
+      "seconds": 0.022,
+      "overall": "NEEDS CORRECTION",
+      "PASS": 12,
+      "FLAG": 1,
+      "REVIEW": 3,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 10.0,
+        "total": 11,
+        "missing": [
+          "batch number"
+        ]
+      }
+    },
+    {
+      "case": "noice",
+      "seconds": 11.641,
+      "overall": "NEEDS REVIEW",
+      "PASS": 14,
+      "FLAG": 0,
+      "REVIEW": 1,
+      "nutrition_rows": 10,
+      "coverage": {
+        "read": 10.5,
+        "total": 11,
+        "missing": []
+      }
+    },
+    {
+      "case": "puffs",
+      "seconds": 36.289,
+      "overall": "NEEDS REVIEW",
+      "PASS": 8,
+      "FLAG": 0,
+      "REVIEW": 6,
+      "nutrition_rows": 12,
+      "coverage": {
+        "read": 9.5,
+        "total": 11,
+        "missing": []
+      }
+    }
+  ]
+}

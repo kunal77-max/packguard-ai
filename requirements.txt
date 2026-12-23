@@ -1,0 +1,17 @@
+rapidocr-onnxruntime   # default OCR engine
+pymupdf
+opencv-python
+numpy
+rapidfuzz
+pyyaml
+reportlab
+fastapi
+pydantic>=2
+uvicorn
+python-multipart
+httpx                 # Gemini comparison and FastAPI test client
+anthropic   # optional: LLM explainer
+# optional alternative OCR engine (slow on CPU): paddlepaddle, paddleocr
+# test-only:
+pytest
+pypdf
